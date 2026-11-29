@@ -2140,19 +2140,20 @@
     "checkDate": "2026-11-27",
     "conflict": true,
     "area": "第一片区"
+   },
+   {
+    "id": "343",
+    "recordType": "plant",
+    "flower": "",
+    "colorcheck": "花色确认：本株已登记1朵，全部记为色待确认，还没报过花色。下次开花时看一眼，在备注里写花色（紫、粉或白）。",
+    "checkDate": "2026-11-27",
+    "conflict": false,
+    "area": "第一片区"
    }
   ],
   "unlocated": [
    {
     "id": "146",
-    "recordType": "plant",
-    "flower": "",
-    "colorcheck": "花色确认：本株已登记1朵，全部记为色待确认，还没报过花色。下次开花时看一眼，在备注里写花色（紫、粉或白）。",
-    "checkDate": "2026-11-27",
-    "conflict": false
-   },
-   {
-    "id": "343",
     "recordType": "plant",
     "flower": "",
     "colorcheck": "花色确认：本株已登记1朵，全部记为色待确认，还没报过花色。下次开花时看一眼，在备注里写花色（紫、粉或白）。",
