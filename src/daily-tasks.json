@@ -1,5 +1,8 @@
 {
-  "acknowledgedPhases": [],
+  "acknowledgedPhases": [
+    "evening",
+    "morning"
+  ],
   "date": "2026-12-05",
   "label": "12月4日晚／12月5日早（北京时间）· 仅展示已录入盆位的11/11株",
   "tasks": [
