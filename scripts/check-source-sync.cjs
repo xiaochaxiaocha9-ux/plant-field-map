@@ -10,4 +10,6 @@ for(const [name,file,select] of [['publishedTasks','daily-tasks.json',x=>x],['pu
  const embedded='const '+name+'='+JSON.stringify(data).replace(/</g,'\\u003c')+';';
  assert(doc.includes(encode(embedded)),file+' 未正确嵌入，禁止发布');
 }
-console.log(JSON.stringify({passed:true,uiHash:hash,embedded:['daily','measurements','identities']}));
+const flowerSequences=require('./flower-sequences.cjs').readFlowerSequences(path.join(root,'src'));
+assert(doc.includes(encode('const publishedFlowerSequences='+JSON.stringify(flowerSequences)+';')),'花序索引未更新，禁止发布');
+console.log(JSON.stringify({passed:true,uiHash:hash,embedded:['daily','measurements','identities','flowerSequences']}));

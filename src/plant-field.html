@@ -95,6 +95,10 @@
     #plant-field-3d .pf-new-entry{border-top:1px solid #29333d;display:block;justify-self:stretch}
     #plant-field-3d .pf-new-entry summary,#plant-field-3d .pf-new-entry[open] summary{width:100%;margin:0;justify-content:flex-start;box-sizing:border-box;overflow-wrap:anywhere}
     #plant-field-3d .pf-add-top{margin-bottom:8px}
+    #plant-field-3d #pf-entry-tools:not([hidden]){margin:0 14px 10px}
+    #plant-field-3d .pf-entry-actions{display:flex;gap:8px;flex-wrap:wrap}
+    #plant-field-3d .pf-entry-actions button{min-height:44px}
+    #plant-field-3d .pf-entry-hint{grid-column:1/-1;margin:0;color:var(--pf-muted)}
     #plant-field-3d .pf-task-editor{display:grid;gap:7px;padding:5px 0 8px}
     #plant-field-3d .pf-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     #plant-field-3d .pf-metrics label{display:grid;gap:3px;color:#b6c5d1;font-size:12px}
@@ -173,6 +177,7 @@
     <select id="pf-phase" class="pf-phase cursor-interaction" aria-label="处理阶段"><option value="morning">授粉处理</option><option value="evening">授粉前处理</option><option value="firstflower">首花生长测量</option><option value="remeasure">30天复测</option><option value="leafpick">叶片采样</option><option value="fruitcheck">坐果确认</option><option value="colorcheck">花色确认</option></select>
     <button id="pf-import-toggle" class="pf-iconbutton cursor-interaction" type="button" aria-label="导入当天任务表" aria-expanded="false" data-tooltip="导入任务表" hidden><i data-lucide="upload" aria-hidden="true"></i></button>
   </div>
+  <div id="pf-entry-tools" hidden><div class="pf-entry-actions"><button type="button" id="pf-add-flower" class="pf-feedback-copy pf-add-top cursor-interaction">＋ 新增花朵</button><button type="button" id="pf-add-bud" class="pf-feedback-copy pf-add-top cursor-interaction">＋ 新增花苞</button></div><div id="pf-new-draft"></div></div>
   <div class="pf-results" id="pf-results" hidden><span id="pf-searchmsg" class="pf-searchmsg" role="status" aria-live="polite"></span><div id="pf-result-buttons" style="display:contents"></div></div>
   <section class="pf-import" id="pf-import" aria-label="导入任务表" hidden>
     <div class="pf-import-top"><span>当天任务表</span><span style="font-size:11px;color:var(--pf-muted)">本机读取 · 不上传</span></div>
@@ -203,7 +208,7 @@
   <div class="pf-legend" id="pf-task-legend" aria-label="当前时段的任务颜色" hidden><span data-kind="cross"><i style="--mark:var(--pf-red)"></i>异交</span><span data-kind="donor"><i style="--mark:var(--pf-red)"></i>异交供粉</span><span data-kind="auto"><i style="--mark:var(--pf-green)"></i>自主</span><span data-kind="open"><i style="--mark:#dce5eb"></i>开放</span><span data-kind="measure"><i style="--mark:var(--pf-purple)"></i>测量</span><span data-kind="hand" id="pf-hand-legend" hidden><i style="--mark:var(--pf-yellow)"></i>人工自交</span></div>
   <nav class="pf-bottom" aria-label="片区切换，第二片区在第一片区北侧"><button type="button" class="pf-zonebutton cursor-interaction" data-zone="0" aria-pressed="true" aria-label="第一片区，南侧"><small class="pf-desktop-only">南</small><span class="pf-desktop-only">第一片区</span><span class="pf-mobile-only">一区</span></button><button type="button" class="pf-zonebutton cursor-interaction" data-zone="1" aria-pressed="false" aria-label="第二片区，北侧"><small class="pf-desktop-only">北</small><span class="pf-desktop-only">第二片区</span><span class="pf-mobile-only">二区</span></button></nav>
   <div class="pf-detail" id="pf-detail" aria-live="polite"></div>
-  <section class="pf-task-section" id="pf-task-section" aria-label="逐花任务清单"><div class="pf-task-head"><h3 id="pf-task-title">任务</h3><span id="pf-feedback-mode" class="pf-feedback-mode">勾选后复制反馈</span><button type="button" id="pf-colour-open" class="pf-feedback-copy cursor-interaction" hidden>花色确认</button></div><button type="button" id="pf-add-flower" class="pf-feedback-copy pf-add-top cursor-interaction">＋ 添加新花朵</button><div id="pf-new-draft"></div><div id="pf-task-list"></div><div id="pf-new-flowers"></div><label class="pf-general-note">总备注<textarea id="pf-general-note" aria-label="本阶段总备注" maxlength="2000" placeholder="其他情况、整体说明等"></textarea></label><div class="pf-feedback-bar"><button type="button" id="pf-copy-feedback" class="pf-feedback-copy cursor-interaction">复制反馈</button></div><span id="pf-feedback-message" class="pf-task-note" role="status" aria-live="polite"></span></section>
+  <section class="pf-task-section" id="pf-task-section" aria-label="逐花任务清单"><div class="pf-task-head"><h3 id="pf-task-title">任务</h3><span id="pf-feedback-mode" class="pf-feedback-mode">勾选后复制反馈</span><button type="button" id="pf-colour-open" class="pf-feedback-copy cursor-interaction" hidden>花色确认</button></div><div id="pf-task-list"></div><div id="pf-new-flowers"></div><label class="pf-general-note">总备注<textarea id="pf-general-note" aria-label="本阶段总备注" maxlength="2000" placeholder="其他情况、整体说明等"></textarea></label><div class="pf-feedback-bar"><button type="button" id="pf-copy-feedback" class="pf-feedback-copy cursor-interaction">复制反馈</button></div><span id="pf-feedback-message" class="pf-task-note" role="status" aria-live="polite"></span></section>
   <details class="pf-credit" id="pf-data-details"><summary class="cursor-interaction" id="pf-batch-summary">任务信息</summary><div class="pf-source-full"><span>原发布说明（不随新增盆位分配任务）</span><span id="pf-source">未载入当日任务</span><span>区段长度按实测比例 · 盆距示意</span></div></details>
   <dialog id="pf-feedback-dialog" class="pf-feedback-dialog" aria-label="操作反馈文本"><div class="pf-feedback-actions"><span id="pf-copy-status" role="status" aria-live="polite">可长按下方文本复制</span><button type="button" class="pf-feedback-copy cursor-interaction" id="pf-feedback-close">关闭</button></div><textarea id="pf-feedback-text" readonly aria-label="操作反馈，可选中复制"></textarea><button type="button" class="pf-feedback-copy cursor-interaction" id="pf-feedback-recopy">复制文本</button></dialog>
   <dialog id="pf-completion-dialog" class="pf-celebrate" aria-labelledby="pf-completion-title" aria-describedby="pf-completion-reminder"><div class="pf-celebrate-fireworks" aria-hidden="true"></div><div class="pf-celebrate-content"><div class="pf-celebrate-thumbs" aria-hidden="true">👍👍</div><h2 id="pf-completion-title">都完成啦，太棒了！</h2><p id="pf-completion-reminder">辛苦啦！别忘了再巡一圈，检查有没有漏统计的花朵和即将开放的花苞。</p><small>本阶段清单已勾完，记得复制反馈哦。</small><button type="button" id="pf-completion-close" class="cursor-interaction">好，再检查一圈 ✨</button></div></dialog>
@@ -217,6 +222,7 @@
     const clean=s=>String(s??'').normalize('NFKC').trim();
     let tasks=[];
     /*__PUBLISHED_TASKS__*/
+    /*__FLOWER_SEQUENCES__*/
     /*__BATCH_HISTORY__*/
     /*__MEASUREMENT_TASKS__*/
     /*__PLANT_IDENTITIES__*/
@@ -300,9 +306,16 @@
     let beijingMinute=null,beijingCachedDate='';
     const beijingDate=()=>{const now=Date.now(),minute=Math.floor(now/60000);if(minute!==beijingMinute){const parts=beijingFormatter.formatToParts(new Date(now)),get=k=>parts.find(x=>x.type===k).value;beijingCachedDate=get('year')+'-'+get('month')+'-'+get('day');beijingMinute=minute;}return beijingCachedDate;};
     const archiveMode=typeof publishedTasks!=='undefined'&&publishedTasks.readOnly===true;
+    const unifiedDaily=!archiveMode&&(typeof publishedTasks==='undefined'||publishedTasks.showPreparation!==true);
+    const dailyEntry=(when=phase)=>unifiedDaily&&when==='morning';
     const expired=(when=phase)=>archiveMode||(!measurementMode(when)&&!!taskDate&&beijingDate()>taskDate);
+    const plannedReadOnly=(when=phase)=>expired(when)||(dailyEntry(when)&&acknowledgedPhases.has(when));
+    const hideMorningPlan=()=>dailyEntry()&&plannedReadOnly();
+    const entryDate=()=>(dailyEntry()?beijingDate():taskDate)||'undated';
+    const entryPrefix=()=>entryDate()+'|new-';
+    const newEntries=()=>Object.entries(feedback).filter(([key,v])=>key.startsWith(entryPrefix())&&key.endsWith('|'+phase)&&v?.newFlower);
     if(typeof batchHistory!=='undefined'&&batchHistory.length){const nav=document.createElement('div');nav.textContent='批次留档（只读，登记仍在各自手机中）：';for(const a of batchHistory){const link=document.createElement('a');link.textContent=a.date+' ';link.href=a.url;link.style.color='inherit';link.addEventListener('click',e=>{e.preventDefault();parent.postMessage({type:'plant-batch-open',date:a.date},'*');});nav.append(link);}$('#pf-data-details').append(nav);}
-    if(taskDate){phase=beijingDate()===taskDate?'morning':'evening';if(phase==='evening'&&tasks.length&&tasks.every(t=>!hasPlannedAction(t,'evening')||/已完成|已摘取/.test(t.evening)))phase='morning';}
+    if(taskDate&&!unifiedDaily){phase=beijingDate()===taskDate?'morning':'evening';if(phase==='evening'&&tasks.length&&tasks.every(t=>!hasPlannedAction(t,'evening')||/已完成|已摘取/.test(t.evening)))phase='morning';}
     const cameraLimits={pan:Math.abs(stripBounds(0).left)+3,minPitch:.32,maxPitch:1.25},axisHeight=1.2,axisOffset=-1.2;
     let camera={cx:0,cz:0,yaw:0,pitch:.69,distance:31},flight=null,frameRequested=false,mvp=null,cssWidth=736,cssHeight=560,sceneBuffers=null,lastSavedSignature='';
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -319,11 +332,11 @@
     const feedbackKey=(t,when=phase)=>(feedbackDate(t,when)||'undated')+'|'+t.id+'#'+(t.recordType==='plant'?'plant':t.flower)+'|'+(when==='firstflower'?'weekly':when);
     const rawFeedback=(t,when=phase)=>feedback[feedbackKey(t,when)];
     const currentFeedback=(t,when=phase)=>{const value=rawFeedback(t,when);return value?.plan===t[when]?value:null;};
-    function needsAction(t,when=phase){return !!t&&!expired(when)&&hasPlannedAction(t,when)&&!/(已完成|已摘取)/.test(t[when])&&!currentFeedback(t,when)?.done;}
+    function needsAction(t,when=phase){return !!t&&!plannedReadOnly(when)&&hasPlannedAction(t,when)&&!/(已完成|已摘取)/.test(t[when])&&!currentFeedback(t,when)?.done;}
     function prepNoOp(t,when=phase){return when==='evening'&&t.recordType!=='plant'&&['donor','measure'].includes(kind(t))&&!hasPlannedAction(t,when)&&!/已取消|已丢弃/.test(t[when]||'');}
-    const visibleInList=t=>hasPlannedAction(t)||prepNoOp(t);
-    const generalKey=(when=phase)=>(feedbackDate(null,when)||'undated')+'|general|'+when;
-    const extraTasks=()=>(Array.isArray(publishedTasks.extras)?publishedTasks.extras:[]).filter(e=>e&&e.phase===phase&&typeof e.key==='string'&&!!e.key&&typeof e.text==='string'&&!!e.text.trim());
+    const visibleInList=t=>!hideMorningPlan()&&(hasPlannedAction(t)||prepNoOp(t));
+    const generalKey=(when=phase)=>(dailyEntry(when)?beijingDate():feedbackDate(null,when)||'undated')+'|general|'+when;
+    const extraTasks=()=>!hideMorningPlan()&&typeof publishedTasks!=='undefined'&&Array.isArray(publishedTasks.extras)?publishedTasks.extras.filter(e=>e&&e.phase===phase&&typeof e.key==='string'&&!!e.key&&typeof e.text==='string'&&!!e.text.trim()):[];
     const extraKey=e=>(taskDate||'undated')+'|extra:'+e.key+'|'+phase;
     const extraFeedback=e=>{const v=feedback[extraKey(e)];return v&&v.plan===e.text?v:null;};
     const metricNames={corolla1:'本朵花冠横径（mm）',corolla2:'本朵花冠纵径（mm）',stemDiameter:'植株茎直径（mm）',stemLength:'植株茎长（mm）',leaves:'植株现存真叶数',branches:'植株分枝数'};
@@ -334,9 +347,9 @@
     const flowerId=t=>{if(!t)return'';if(t.recordType==='plant')return displayId(t.id)+' · 植株';if(new RegExp('^'+escapeId(t.id)+'-[BFZ]'+t.flower+'$').test(normId(t.flowerId)))return displayId(normId(t.flowerId));const c=typeof plantIdentities==='undefined'?null:plantIdentities[t.id]?.colorCode;return c?displayId(t.id)+'-'+c+t.flower:displayId(t.id)+' · '+t.flower;};
     const kindNames={cross:'人工异交',donor:'供粉',auto:'自主自交',hand:'人工自交',open:'自然开放',measure:'摘取测量',other:'其他'};
     const actualOptions=[...Object.values(kindNames),'花药未开裂'];
-    const phaseActualOptions=()=>phase==='colorcheck'?['紫色','粉色','白色']:measurementMode()?['生长测量']:phase==='evening'?['去雄、套袋、红线','不去雄、套袋、黄线','不去雄、套袋、绿线','不去雄、不套袋、白线','不处理','其他']:actualOptions;
+    const phaseActualOptions=(when=phase)=>when==='colorcheck'?['紫色','粉色','白色']:measurementMode(when)?['生长测量']:when==='evening'?['去雄、套袋、红线','不去雄、套袋、黄线','不去雄、套袋、绿线','不去雄、不套袋、白线','不处理','其他']:actualOptions;
     function prepLabel(source,bagWord='套袋'){const lines=[...new Set(source.match(/(?:深绿|深紫|红|黄|绿|白|蓝)(?:色)?线/g)||[])],bag=/套袋/.test(source.replace(/不套袋/g,'')),emasculate=/去雄/.test(source.replace(/不去雄/g,'')),action=emasculate?(bag?'去雄套袋':'去雄'):bag?bagWord:/不套袋/.test(source)?'不套袋':'';const labelParts=[/不绑线/.test(source)?'不绑线':lines.join('、'),action];if(/已测花冠/.test(source))labelParts.push('已测花冠');else if(/不测花冠/.test(source))labelParts.push('不测花冠');return labelParts.filter(Boolean).join(' · ')||source;}
-    const actualOptionLabel=name=>phase==='evening'?prepLabel(name,'只套袋'):name;
+    const actualOptionLabel=(name,when=phase)=>when==='evening'?prepLabel(name,'只套袋'):name;
     const recipientsOf=t=>pairsOf(tasks).filter(p=>p.donor===t.id&&String(p.donorFlower)===String(t.flower));
     const pairForTask=t=>pairsOf(tasks).find(p=>kind(t)==='donor'?p.donor===t.id&&String(p.donorFlower)===String(t.flower):p.mother===t.id&&String(p.motherFlower)===String(t.flower));
     function exactFlowerRef(id,number){const t=tasks.find(t=>t.id===id&&String(t.flower)===String(number));return t?.flowerId?displayId(normId(t.flowerId)):displayId(id)+(number?'第'+number+'朵':'（花号待核）');}
@@ -586,10 +599,10 @@
     function updateHead(){$('#pf-zonetitle').textContent=flight?.transfer?areas[flight.fromZone]+' → '+areas[currentZone]:areas[currentZone];$('#pf-zoneinfo').textContent=flight?'转场中':'盆位按照片及口述近似';root.dataset.zone=String(currentZone);}
     function refresh(){
       if(!pairsOf(tasks).some(p=>p.key===activePair))activePair='';
-      const phaseClosed=p=>acknowledgedPhases.has(p);for(const option of $('#pf-phase').options){option.textContent=periodLabels[option.value];option.hidden=phaseClosed(option.value);option.disabled=phaseClosed(option.value);}
+      const phaseClosed=p=>unifiedDaily?p==='evening':acknowledgedPhases.has(p);for(const option of $('#pf-phase').options){option.textContent=dailyEntry(option.value)&&plannedReadOnly(option.value)?phaseNames.morning:periodLabels[option.value];option.hidden=phaseClosed(option.value);option.disabled=phaseClosed(option.value);}
       if(phaseClosed(phase))phase=['morning','evening','firstflower','remeasure','leafpick','fruitcheck','colorcheck'].find(p=>!phaseClosed(p))||'firstflower';
       $('#pf-phase').value=phase;const activeKinds=new Set(viewTasks().filter(t=>needsAction(t)).map(kind));if(viewTasks().some(measurePending))activeKinds.add('measure');root.querySelectorAll('#pf-task-legend [data-kind]').forEach(el=>el.hidden=!activeKinds.has(el.dataset.kind));$('#pf-task-legend').hidden=!activeKinds.size;$('#pf-source').textContent=measurementMode()?measurementSummary():taskLabel+(expired()?' · 历史批次，不作为今日待办':'');$('#pf-layout-status').textContent=layout.size+'株'+(pendingSecondRow?' · 编号待核':'');
-      const batchText=measurementMode()?periodLabels[phase]:batchMorning?periodLabels.evening+' / '+periodLabels.morning:'暂无批次';$('#pf-batch-summary').textContent=batchText+(expired()?' · 历史':'');
+      const batchText=dailyEntry()?(plannedReadOnly()?'可登记今日花朵和花苞':periodLabels.morning):measurementMode()?periodLabels[phase]:batchMorning?periodLabels.evening+' / '+periodLabels.morning:'暂无批次';$('#pf-batch-summary').textContent=batchText+(!dailyEntry()&&expired()?' · 历史':'');
       root.querySelectorAll('[data-focus]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.focus===focusedSection)));
       root.querySelectorAll('[data-zone]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.zone)===currentZone)));
       const group=$('#pf-labels'),pair=getPair(),shownPairs=displayedPairs(),filter=new Set(queryIds);group.replaceChildren();
@@ -609,7 +622,7 @@
       for(const pair of displayedPairs()){const partner=selected===pair.donor?pair.mother:pair.donor;if(layout.has(partner)){const b=document.createElement('button');b.type='button';b.className='pf-partner cursor-interaction';b.dataset.partner=partner;b.textContent=exactFlowerRef(pair.donor,pair.donorFlower)+' → '+exactFlowerRef(pair.mother,pair.motherFlower);b.addEventListener('click',()=>selectPlant(partner,pair.key));detail.append(b);}}
     }
     function syncSingleRecipient(donor,mode){
-      if(phase!=='morning'||expired())return;
+      if(phase!=='morning'||plannedReadOnly())return;
       const pairs=recipientsOf(donor);if(pairs.length!==1)return;
       const pair=pairs[0],mother=tasks.find(t=>t.id===pair.mother&&String(t.flower)===String(pair.motherFlower));
       if(!mother||/已完成|已摘取/.test(mother.morning))return;
@@ -625,9 +638,9 @@
       feedback[key]={...(old||{}),plan:mother.morning,done:true,actual:mode==='no-pollen'?'花药未开裂':'',note,linkedBy:source,completedAt:now,updatedAt:now};
     }
     function flowerChecklistComplete(){
-      if(!feedbackReady||!['morning','evening'].includes(phase)||expired()||acknowledgedPhases.has(phase))return false;
-      const planned=tasks.filter(t=>t.recordType!=='plant'&&hasPlannedAction(t));
-      const prefix=(taskDate||'undated')+'|new-',extras=Object.entries(feedback).filter(([key,v])=>key.startsWith(prefix)&&key.endsWith('|'+phase)&&v?.newFlower).map(([,v])=>v);
+      if(!feedbackReady||!['morning','evening'].includes(phase)||(!dailyEntry()&&(expired()||acknowledgedPhases.has(phase))))return false;
+      const planned=hideMorningPlan()?[]:tasks.filter(t=>t.recordType!=='plant'&&hasPlannedAction(t));
+      const extras=newEntries().map(([,v])=>v);
       return planned.length+extras.length>0&&planned.every(t=>/已完成|已摘取/.test(t[phase])||currentFeedback(t)?.done===true)&&extras.every(v=>v.done===true&&String(v.id||'').trim()&&v.actual);
     }
     let completionFireworkTimer;
@@ -645,7 +658,7 @@
     $('#pf-colour-close').addEventListener('click',()=>$('#pf-colour-dialog').close());
     $('#pf-colour-open').addEventListener('click',()=>{renderColourDialog();const d=$('#pf-colour-dialog');if(d&&!d.open)d.showModal();});
     function toggleTask(t,report){
-      const value=currentFeedback(t),old=rawFeedback(t);if(expired()||prepNoOp(t)||/已完成|已摘取/.test(t[phase])||(old&&!value))return;
+      const value=currentFeedback(t),old=rawFeedback(t);if(plannedReadOnly()||prepNoOp(t)||/已完成|已摘取/.test(t[phase])||(old&&!value))return;
       const fail=message=>{ $('#pf-feedback-message').textContent=message;if(report)report(message); };
       if(metricMode()&&!value?.done){const missing=Object.keys(plantMetricNames).filter(k=>value?.metrics?.[k]===''||value?.metrics?.[k]===undefined||!Number.isFinite(Number(value.metrics[k])));if(missing.length){fail('尚未填写：'+missing.map(k=>plantMetricNames[k]).join('、')+'。已填数据保留，暂不标完成。');return;}if(!validPlantMetrics(value.metrics)){fail('请检查指标：健康1—3，长度和直径大于0，叶数和分枝为非负整数');return;}if(!value.operatedAt||value.operatedAt.slice(0,10)>beijingDate()){fail('请填写实际测量日期，不能填未来日期');return;}if(t.expected&&beijingDate()<t.measurementDate){fail('尚未到预计首花日，请实际开放后测量');return;}}
       const wasComplete=flowerChecklistComplete(),previousTimes=Object.values(feedback).map(v=>Date.parse(v.completedAt)||0),now=new Date(Math.max(Date.now(),Math.max(0,...previousTimes)+1)).toISOString(),done=!value?.done;feedback[feedbackKey(t)]={...(value||{}),plan:t[phase],done,linkedBy:'',completedAt:done?now:'',metrics:cleanMetrics(value?.metrics),updatedAt:now};
@@ -654,11 +667,14 @@
       if(done&&!wasComplete&&flowerChecklistComplete())showCompletionCelebration();
     }
     function renderTaskList(){
-      const list=$('#pf-task-list'),rows=viewTasks().filter(visibleInList),blocked=expired();list.replaceChildren();
+      const list=$('#pf-task-list'),rows=viewTasks().filter(visibleInList),blocked=plannedReadOnly(),entryBlocked=!dailyEntry()&&blocked;list.replaceChildren();
       rows.sort((a,b)=>{const done=t=>/已完成|已摘取/.test(t[phase])||currentFeedback(t)?.done===true;const delta=Number(done(a))-Number(done(b));if(delta)return delta;if(done(a)){const stamp=t=>currentFeedback(t)?.completedAt||currentFeedback(t)?.updatedAt||'';const order=stamp(a).localeCompare(stamp(b));if(order)return order;}const pa=layout.get(a.id),pb=layout.get(b.id);if(pa.zone!==pb.zone)return pa.zone-pb.zone;return (pa.zone===0?pb.x-pa.x:pa.x-pb.x)||pa.row-pb.row||Number(a.flower)-Number(b.flower);});
-      $('#pf-task-title').textContent=(periodLabels[phase]||'任务')+' · '+(rows.length+(measurementMode()?0:extraTasks().length));
-      $('#pf-feedback-mode').textContent=blocked?'历史 · 只读':'勾选后复制反馈';$('#pf-task-section').hidden=!rows.length&&!taskDate;$('#pf-add-flower').disabled=blocked;
-      $('#pf-add-flower').hidden=measurementMode();$('#pf-add-flower').textContent=phase==='evening'?'＋ 添加新花苞':'＋ 添加新花朵';$('#pf-general-note').value=feedback[generalKey()]?.note||'';$('#pf-general-note').disabled=blocked;
+      $('#pf-task-title').textContent=(dailyEntry()&&blocked?phaseNames.morning:periodLabels[phase]||'任务')+' · '+(rows.length+(measurementMode()?0:extraTasks().length));
+      $('#pf-feedback-mode').textContent=entryBlocked?'历史 · 只读':'勾选后复制反馈';$('#pf-task-section').hidden=!dailyEntry()&&!rows.length&&!taskDate;
+      $('#pf-entry-tools').hidden=measurementMode()||archiveMode;$('#pf-add-flower').disabled=entryBlocked||!feedbackReady;
+      $('#pf-add-flower').textContent=dailyEntry()?'＋ 新增花朵':phase==='evening'?'＋ 添加新花苞':'＋ 添加新花朵';
+      $('#pf-add-bud').hidden=!dailyEntry();$('#pf-add-bud').disabled=entryBlocked||!feedbackReady;
+      $('#pf-general-note').value=feedback[generalKey()]?.note||'';$('#pf-general-note').disabled=entryBlocked;
       for(const t of rows){
         const stored=currentFeedback(t),old=rawFeedback(t),conflict=!!old&&!stored,sourceDone=/已完成|已摘取/.test(t[phase]),done=sourceDone||stored?.done===true;
         const row=document.createElement('div');row.className='pf-task-row';row.dataset.taskKey=feedbackKey(t);row.dataset.flowerId=flowerId(t);row.dataset.done=String(done);row.dataset.prepNoop=String(prepNoOp(t));
@@ -733,32 +749,95 @@
       if(phase!=='morning'||select.value!=='摘取测量'||pickCount(id)<3)return;
       showPickCapNotice(normId(id),pickCount(id),()=>{select.value='自然开放';save();},()=>save());
     }
+    const sequenceId=value=>normId(value).trim();
+    const validSequenceId=id=>/^\d+(?:\(\d+\))?$/.test(id);
+    function knownFlowerNumber(id,omitKey){
+      let highest=typeof publishedFlowerSequences==='undefined'?0:Number(publishedFlowerSequences[id]||0);
+      const take=n=>{const v=Number(n);if(Number.isSafeInteger(v)&&v>highest)highest=v;};
+      for(const t of tasks)if(t.id===id&&t.recordType!=='plant')take(t.flower);
+      const recordedKey=new RegExp('\\|'+escapeId(id)+'#(\\d+)\\|(morning|evening)$');
+      const localLabel=new RegExp('^'+escapeId(id)+'(?:-[BFZ]|\\s*·\\s*)(\\d+)$','i');
+      for(const [key,v]of Object.entries(feedback)){
+        if(key===omitKey||!v||v.draft)continue;
+        if(v.newFlower&&sequenceId(v.id)===id)take(v.flowerNumber||normId(v.flowerId).trim().match(localLabel)?.[1]);
+        else if(!v.newFlower)take(key.match(recordedKey)?.[1]);
+      }
+      return highest;
+    }
     function renderNewFlowers(){
-      const host=$('#pf-new-flowers'),draftHost=$('#pf-new-draft');host.replaceChildren();draftHost.replaceChildren();const prefix=(taskDate||'undated')+'|new-';
-      for(const [key,value] of Object.entries(feedback).filter(([key])=>key.startsWith(prefix)&&key.endsWith('|'+phase))){
-        const entryName=phase==='evening'?'新花苞':'新花朵',isDraft=key===newDraftKey,editor=document.createElement('div'),fields={};editor.className='pf-task-editor';
-        const add=(name,label,type='text')=>{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement(type==='select'?'select':'input');if(type==='select'){for(const text of [...new Set(['',...phaseActualOptions(),value.actual||''])]){const option=document.createElement('option');option.value=text;option.textContent=text?actualOptionLabel(text):'请选择处理';input.append(option);}}else{input.type=type;if(type==='number'){input.min='0';input.step=['leaves','branches'].includes(name)?'1':'any';}}input.setAttribute('aria-label',entryName+label);input.value=value[name]??value.metrics?.[name]??'';input.disabled=expired();wrap.append(input);editor.append(wrap);fields[name]=input;};
-        add('id','植株编号');add('flowerId','花号（可暂空）');add('actual','实际处理','select');add('position','植株上的位置（选填）');if(phase==='morning')for(const [name,label]of Object.entries({corolla1:metricNames.corolla1,corolla2:metricNames.corolla2}))add(name,label,'number');add('note','备注');
-        let refreshRow=()=>{};const update=()=>{const previous=feedback[key];feedback[key]={...previous,id:fields.id.value.trim().slice(0,30),flowerId:fields.flowerId.value.trim().slice(0,50),position:fields.position.value.trim().slice(0,160),actual:fields.actual.value,note:fields.note.value.slice(0,240),metrics:{...previous.metrics,...Object.fromEntries(Object.keys(metricNames).filter(k=>fields[k]).map(k=>[k,fields[k].value.slice(0,60)]))},updatedAt:new Date().toISOString()};refreshRow();persistFeedback();};Object.values(fields).forEach(input=>input.addEventListener('input',update));fields.actual.addEventListener('change',()=>guardPickChoice(fields.id.value,fields.actual,update));fields.id.addEventListener('change',()=>{if(phase==='morning'&&pickCount(fields.id.value)>=3){if(!fields.actual.value){fields.actual.value='自然开放';update();}else guardPickChoice(fields.id.value,fields.actual,update);}});
-        if(isDraft){const finish=()=>{if(!fields.id.value.trim()||!fields.actual.value)return false;newDraftKey='';renderNewFlowers();return true;};const addToList=document.createElement('button');addToList.type='button';addToList.textContent='添加到清单';const capture=()=>parent.postMessage({type:'plant-flower-scroll-capture'},'*');addToList.addEventListener('pointerdown',capture);addToList.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')capture();});addToList.addEventListener('click',()=>{const x=window.scrollX,y=window.scrollY;if(!finish())$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';else{requestAnimationFrame(()=>window.scrollTo(x,y));parent.postMessage({type:'plant-flower-scroll-restore'},'*');}});editor.append(addToList);editor.addEventListener('focusout',()=>setTimeout(()=>{if(newDraftKey===key&&!root.querySelector('.pf-pickcap-overlay')&&!editor.contains(document.activeElement))finish();},0));draftHost.append(editor);continue;}
+      const host=$('#pf-new-flowers'),draftHost=$('#pf-new-draft');host.replaceChildren();draftHost.replaceChildren();
+      const entries=newEntries();
+      if(dailyEntry()&&!entries.some(([key])=>key===newDraftKey))newDraftKey=entries.find(([,v])=>v.draft)?.[0]||'';
+      for(const [key,value] of entries){
+        const assigned=!!value.numbered,bud=value.entryKind?value.entryKind==='bud':phase==='evening',entryPhase=bud?'evening':'morning';
+        const entryName=bud?'新花苞':'新花朵',isDraft=key===newDraftKey,editor=document.createElement('div'),fields={},locked=archiveMode||(!dailyEntry()&&expired());editor.className='pf-task-editor';
+        const add=(name,label,type='text')=>{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement(type==='select'?'select':'input');if(type==='select'){for(const text of [...new Set(['',...phaseActualOptions(entryPhase),value.actual||''])]){const option=document.createElement('option');option.value=text;option.textContent=text?actualOptionLabel(text,entryPhase):'请选择处理';input.append(option);}}else{input.type=type;if(type==='number'){input.min='0';input.step=['leaves','branches','flowerNumber'].includes(name)?'1':'any';}}input.setAttribute('aria-label',entryName+label);input.value=value[name]??value.metrics?.[name]??'';input.disabled=locked;wrap.append(input);editor.append(wrap);fields[name]=input;};
+        add('id','植株编号');if(assigned){add('flowerNumber','花序（自动，可校正）','number');fields.flowerNumber.min='1';fields.flowerNumber.inputMode='numeric';fields.id.readOnly=fields.flowerNumber.readOnly=!isDraft;}else add('flowerId','花号（可暂空）');
+        add('actual','实际处理','select');add('position','植株上的位置（选填）');if(!bud)for(const [name,label]of Object.entries({corolla1:metricNames.corolla1,corolla2:metricNames.corolla2}))add(name,label,'number');add('note','备注');
+        const seqHint=document.createElement('p');seqHint.className='pf-entry-hint';seqHint.setAttribute('role','status');
+        const showSequence=()=>{
+          if(!assigned||!isDraft)return;
+          const id=sequenceId(fields.id.value),n=Number(fields.flowerNumber.value);
+          if(!validSequenceId(id)){seqHint.textContent='请输入植株编号，花朵和花苞共用同一编号序列。';return;}
+          const high=knownFlowerNumber(id,key);
+          seqHint.textContent=(n>0?flowerId({id,flower:n})+' · ':'')+(high?'已知最后花序 '+high:'网页和本机未查到旧花号；如总表已有记录，请按总表校正。');
+        };
+        if(assigned&&isDraft){editor.append(seqHint);showSequence();fields.id.addEventListener('input',()=>{const id=sequenceId(fields.id.value);fields.flowerNumber.value=validSequenceId(id)?String(knownFlowerNumber(id,key)+1):'';});}
+        let refreshRow=()=>{};
+        const update=()=>{
+          const previous=feedback[key],id=sequenceId(fields.id.value).slice(0,30),n=Number(fields.flowerNumber?.value);
+          const identity=assigned?{flowerNumber:Number.isSafeInteger(n)&&n>0?n:null,flowerId:validSequenceId(id)&&Number.isSafeInteger(n)&&n>0?flowerId({id,flower:n}):''}:{flowerId:fields.flowerId.value.trim().slice(0,50)};
+          feedback[key]={...previous,id:assigned?id:fields.id.value.trim().slice(0,30),...identity,position:fields.position.value.trim().slice(0,160),actual:fields.actual.value,note:fields.note.value.slice(0,240),metrics:{...previous.metrics,...Object.fromEntries(Object.keys(metricNames).filter(k=>fields[k]).map(k=>[k,fields[k].value.slice(0,60)]))},updatedAt:new Date().toISOString()};
+          showSequence();refreshRow();persistFeedback();
+        };
+        Object.values(fields).forEach(input=>input.addEventListener('input',update));
+        fields.actual.addEventListener('change',()=>{if(!bud)guardPickChoice(fields.id.value,fields.actual,update);});
+        fields.id.addEventListener('change',()=>{if(!bud&&pickCount(fields.id.value)>=3){if(!fields.actual.value){fields.actual.value='自然开放';update();}else guardPickChoice(fields.id.value,fields.actual,update);}});
+        if(isDraft){
+          const finish=()=>{
+            const id=sequenceId(fields.id.value),n=Number(fields.flowerNumber?.value);
+            if(!fields.id.value.trim()||!fields.actual.value||(assigned&&!validSequenceId(id))){if(assigned)seqHint.textContent='请填写有效的植株编号并选择处理。';return false;}
+            if(assigned){const high=knownFlowerNumber(id,key);if(!Number.isSafeInteger(n)||n<=high){seqHint.textContent='该株的新增花序至少为 '+(high+1)+'，请核对后再添加。';return false;}update();feedback[key].draft=false;persistFeedback();}
+            newDraftKey='';renderNewFlowers();return true;
+          };
+          const addToList=document.createElement('button');addToList.type='button';addToList.textContent='添加到清单';
+          const capture=()=>parent.postMessage({type:'plant-flower-scroll-capture'},'*');addToList.addEventListener('pointerdown',capture);addToList.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')capture();});
+          addToList.addEventListener('click',()=>{const x=window.scrollX,y=window.scrollY;if(!finish()){if(!assigned)$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';}else{requestAnimationFrame(()=>window.scrollTo(x,y));parent.postMessage({type:'plant-flower-scroll-restore'},'*');}});
+          editor.append(addToList);
+          if(assigned){
+            const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消新增';cancel.onclick=()=>{delete feedback[key];newDraftKey='';persistFeedback();renderNewFlowers();};editor.append(cancel);
+          }else editor.addEventListener('focusout',()=>setTimeout(()=>{if(newDraftKey===key&&!root.querySelector('.pf-pickcap-overlay')&&!editor.contains(document.activeElement))finish();},0));
+          draftHost.append(editor);continue;
+        }
         const row=document.createElement('div');row.className='pf-task-row pf-new-row';row.dataset.newKey=key;const main=document.createElement('button');main.type='button';main.className='pf-task-main cursor-interaction';const code=document.createElement('span'),short=document.createElement('span');code.className='pf-task-code';short.className='pf-task-short';main.append(code,short);main.addEventListener('click',()=>{const id=normId(feedback[key].id);if(layout.has(id))selectPlant(id);});row.append(main);
-        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=expired();done.addEventListener('click',()=>{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});if(!wasComplete&&flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
-        const more=document.createElement('details');more.className='pf-task-more';const summary=document.createElement('summary');summary.setAttribute('aria-label','编辑'+entryName);more.append(summary,editor);row.append(more);refreshRow=()=>{const saved=feedback[key];code.textContent=saved.flowerId|| (saved.id?displayId(normId(saved.id))+' · 花号待核':entryName+' · 编号待填');short.textContent=saved.actual?actualOptionLabel(saved.actual):'处理待填';done.textContent=saved.done?'已完成':'完成';done.setAttribute('aria-pressed',String(!!saved.done));row.dataset.done=String(!!saved.done);};refreshRow();host.append(row);
+        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=locked;done.addEventListener('click',()=>{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});if(!wasComplete&&flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
+        const more=document.createElement('details');more.className='pf-task-more';const summary=document.createElement('summary');summary.setAttribute('aria-label','编辑'+entryName);more.append(summary,editor);row.append(more);refreshRow=()=>{const saved=feedback[key];code.textContent=saved.flowerId|| (saved.id?displayId(normId(saved.id))+' · 花号待核':entryName+' · 编号待填');short.textContent=(assigned?entryName+' · ':'')+(saved.actual?actualOptionLabel(saved.actual,entryPhase):'处理待填');done.textContent=saved.done?'已完成':'完成';done.setAttribute('aria-pressed',String(!!saved.done));row.dataset.done=String(!!saved.done);};refreshRow();host.append(row);
       }
     }
-    $('#pf-add-flower').addEventListener('click',()=>{if(expired())return;if(!newDraftKey||!newDraftKey.endsWith('|'+phase)){const key=(taskDate||'undated')+'|new-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)+'|'+phase;feedback[key]={plan:'',newFlower:true,entryKind:phase==='evening'?'bud':'flower',metrics:{},updatedAt:new Date().toISOString()};newDraftKey=key;renderNewFlowers();persistFeedback();}});
+    function startNewEntry(entryKind){
+      if(!feedbackReady||measurementMode()||(!dailyEntry()&&expired()))return;
+      if(newDraftKey.startsWith(entryPrefix())&&newDraftKey.endsWith('|'+phase)){
+        if(dailyEntry()&&feedback[newDraftKey]?.entryKind!==entryKind)$('#pf-new-draft .pf-entry-hint').textContent='请先添加或取消正在编辑的条目。';
+        return;
+      }
+      const key=entryPrefix()+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)+'|'+phase;
+      feedback[key]={plan:'',newFlower:true,entryKind,metrics:{},...(dailyEntry()?{numbered:true,draft:true}:{}),updatedAt:new Date().toISOString()};
+      newDraftKey=key;renderNewFlowers();persistFeedback();
+    }
+    $('#pf-add-flower').addEventListener('click',()=>startNewEntry(phase==='evening'?'bud':'flower'));
+    $('#pf-add-bud').addEventListener('click',()=>startNewEntry('bud'));
     function feedbackText(){
       lastCopyNoteKeys=[];
       if(measurementMode())return measurementFeedbackText();
-      const entries=Object.entries(feedback).filter(([key,v])=>key.startsWith((taskDate||'undated')+'|')&&key.endsWith('|'+phase)&&v&&typeof v==='object'&&(/\|\d+(?:\(\d+\))?#(?:\d+|plant)\|(morning|evening)$/.test(key)||v.newFlower&&/\|new-[a-z0-9-]+\|(morning|evening)$/.test(key))&&(v.done||v.actual||v.note||v.measurements||Object.values(v.metrics||{}).some(Boolean)||(v.newFlower&&(v.id||v.flowerId||v.position)))).map(([key,value])=>{const m=key.match(/\|(\d+(?:\(\d+\))?)#(\d+|plant)\|(morning|evening)$/),when=key.endsWith('|evening')?'evening':'morning',id=m?m[1]:normId(value.id||''),flower=m?.[2],task=m?tasks.find(t=>t.id===id&&(flower==='plant'?t.recordType==='plant':t.recordType!=='plant'&&String(t.flower)===flower)):null;return{key,value,when,id,flower,task,p:layout.get(id)};});
+      const entries=Object.entries(feedback).filter(([key,v])=>v&&typeof v==='object'&&!v.draft&&key.endsWith('|'+phase)&&(v.newFlower?key.startsWith(entryPrefix()):!hideMorningPlan()&&key.startsWith((taskDate||'undated')+'|'))&&(/\|\d+(?:\(\d+\))?#(?:\d+|plant)\|(morning|evening)$/.test(key)||v.newFlower&&/\|new-[a-z0-9-]+\|(morning|evening)$/.test(key))&&(v.done||v.actual||v.note||v.measurements||Object.values(v.metrics||{}).some(Boolean)||(v.newFlower&&(v.id||v.flowerId||v.position)))).map(([key,value])=>{const m=key.match(/\|(\d+(?:\(\d+\))?)#(\d+|plant)\|(morning|evening)$/),when=key.endsWith('|evening')?'evening':'morning',id=m?m[1]:normId(value.id||''),flower=m?.[2]||value.flowerNumber,task=m?tasks.find(t=>t.id===id&&(flower==='plant'?t.recordType==='plant':t.recordType!=='plant'&&String(t.flower)===flower)):null;return{key,value,when,id,flower,task,p:layout.get(id)};});
       const generalNotes=[phase].map(when=>({when,value:feedback[generalKey(when)]})).filter(e=>typeof e.value?.note==='string'&&e.value.note.trim());const extraEntries=extraTasks().map(e=>({e,v:extraFeedback(e)})).filter(x=>x.v&&(x.v.done||(x.v.note||'').trim()));if(!entries.length&&!generalNotes.length&&!extraEntries.length)return'';
       entries.sort((a,b)=>(a.when==='evening'?0:1)-(b.when==='evening'?0:1)||(a.p?.zone??2)-(b.p?.zone??2)||(a.p&&b.p?(a.p.zone===0?b.p.x-a.p.x:a.p.x-b.p.x):0)||a.id.localeCompare(b.id,undefined,{numeric:true})||String(a.flower||'').localeCompare(String(b.flower||''),undefined,{numeric:true}));
       const formatTime=value=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value));const lines=[];let group='';
-      for(const e of entries){const {value:v,when,id,flower,task,p}=e,day=when==='evening'?batchEvening:batchMorning,heading=(day?day.toISOString().slice(0,10):'日期未定')+' '+phaseNames[when]+' · '+(p?.area||'位置待核');if(heading!==group){group=heading;lines.push(heading);}const note=(v.note||'').trim(),exception=/未授粉|没授粉|未进行授粉|花药未开裂|花药未裂|漏做|未完成|未操作/.test(note),conflict=!!task&&task[when]!==v.plan;
+      for(const e of entries){const {value:v,when,id,flower,task,p}=e,day=when==='evening'?batchEvening:batchMorning,heading=(v.newFlower&&dailyEntry(when)?entryDate():day?day.toISOString().slice(0,10):'日期未定')+' '+phaseNames[when]+' · '+(p?.area||'位置待核');if(heading!==group){group=heading;lines.push(heading);}const note=(v.note||'').trim(),exception=/未授粉|没授粉|未进行授粉|花药未开裂|花药未裂|漏做|未完成|未操作/.test(note),conflict=!!task&&task[when]!==v.plan;
         let action=v.actual||'';if((!action||action==='人工异交'||action==='供粉')&&v.done&&!exception&&!conflict&&task){const pairs=pairsOf(tasks).filter(x=>x.donor===id&&String(x.donorFlower)===String(flower)||x.mother===id&&String(x.motherFlower)===String(flower)),pairFlower=(plant,number)=>{const record=tasks.find(t=>t.id===plant&&String(t.flower)===String(number));return record?.flowerId?displayId(normId(record.flowerId)):displayId(plant)+(number?'第'+number+'朵':'（花号待核）');};if(when==='morning'&&pairs.length)action=pairs.map(x=>pairFlower(x.donor,x.donorFlower)+'→'+pairFlower(x.mother,x.motherFlower)).join('、');else if(!action)action=(v.plan||'').replace(/供粉后不摘取[；;，,]?/g,'').trim();}
-        const values=[];if(action)values.push(action);else if(v.newFlower&&v.done&&!note)values.push('处理待核');if(v.position)values.push('位置：'+v.position);const m=v.metrics||{};if(m.corolla1&&m.corolla2)values.push('花冠 '+m.corolla1+'×'+m.corolla2+' mm');else{if(m.corolla1)values.push('花冠横径 '+m.corolla1+' mm');if(m.corolla2)values.push('花冠纵径 '+m.corolla2+' mm');}for(const [k,label,unit]of [['stemLength','植株茎长',' mm'],['stemDiameter','植株茎直径',' mm'],['leaves','植株真叶数',''],['branches','植株分枝数','']])if(m[k])values.push(label+' '+m[k]+unit);if(v.measurements)values.push(v.measurements);if(note)values.push(note);if(v.newFlower&&id&&v.flowerId&&!normId(v.flowerId).startsWith(id+'-'))values.push('植株编号 '+displayId(id)+' 与花号需核对');if(conflict||(!task&&!v.newFlower))values.push('原计划已变化或已移除，需核对');const time=v.operatedAt?(v.operatedAt.includes('T')?v.operatedAt.replace('T',' '):v.operatedAt):v.updatedAt&&Number.isFinite(Date.parse(v.updatedAt))?formatTime(v.updatedAt)+'（网页登记）':'';if(time)values.push(time);const title=v.newFlower?(v.flowerId||((id?displayId(id):'植株待核')+' · 新花，花号待核')):flowerId(task||{id,flower});lines.push(title+'：'+values.join('；'));
+        const values=[];if(v.numbered)values.push(v.entryKind==='bud'?'新增花苞（待开放）':'新增花朵');if(action)values.push(action);else if(v.newFlower&&v.done&&!note)values.push('处理待核');if(v.numbered&&!v.done)values.push('未标完成');if(v.position)values.push('位置：'+v.position);const m=v.metrics||{};if(m.corolla1&&m.corolla2)values.push('花冠 '+m.corolla1+'×'+m.corolla2+' mm');else{if(m.corolla1)values.push('花冠横径 '+m.corolla1+' mm');if(m.corolla2)values.push('花冠纵径 '+m.corolla2+' mm');}for(const [k,label,unit]of [['stemLength','植株茎长',' mm'],['stemDiameter','植株茎直径',' mm'],['leaves','植株真叶数',''],['branches','植株分枝数','']])if(m[k])values.push(label+' '+m[k]+unit);if(v.measurements)values.push(v.measurements);if(note)values.push(note);if(v.newFlower&&!v.numbered&&id&&v.flowerId&&!normId(v.flowerId).startsWith(id+'-'))values.push('植株编号 '+displayId(id)+' 与花号需核对');if(conflict||(!task&&!v.newFlower))values.push('原计划已变化或已移除，需核对');const time=v.operatedAt?(v.operatedAt.includes('T')?v.operatedAt.replace('T',' '):v.operatedAt):v.updatedAt&&Number.isFinite(Date.parse(v.updatedAt))?formatTime(v.updatedAt)+'（网页登记）':'';if(time)values.push(time);const title=v.newFlower?(v.flowerId||((id?displayId(id):'植株待核')+' · 新花，花号待核')):flowerId(task||{id,flower});lines.push(title+'：'+values.join('；'));
       }for(const {e,v}of extraEntries){if(!group){const day=phase==='evening'?batchEvening:batchMorning;group=(day?day.toISOString().slice(0,10):'日期未定')+' '+phaseNames[phase]+' · '+(tasks[0]?.area||'第一片区');lines.push(group);}const values=[];if(v.done)values.push('已完成');const note=(v.note||'').trim();if(note)values.push(note);const time=v.updatedAt&&Number.isFinite(Date.parse(v.updatedAt))?formatTime(v.updatedAt)+'（网页登记）':'';if(time)values.push(time);lines.push(e.text+'：'+values.join('；'));}
-      for(const {when,value}of generalNotes){const day=when==='evening'?batchEvening:batchMorning;lines.push((day?day.toISOString().slice(0,10):'日期未定')+' '+phaseNames[when], '总备注：'+value.note);}return lines.join('\n');
+      for(const {when,value}of generalNotes){const day=when==='evening'?batchEvening:batchMorning;lines.push((dailyEntry(when)?entryDate():day?day.toISOString().slice(0,10):'日期未定')+' '+phaseNames[when], '总备注：'+value.note);}return lines.join('\n');
     }
     function measurementSummary(){
       const ts=viewTasks(),missing=phase==='firstflower'?measurements.firstflower.unlocated:phase==='leafpick'?(measurements.leafpick?.unlocated||[]):phase==='fruitcheck'?(measurements.fruitcheck?.unlocated||[]):phase==='colorcheck'?(measurements.colorcheck?.unlocated||[]):measurements.remeasure.unlocated.filter(t=>t.dueDate<=beijingDate());

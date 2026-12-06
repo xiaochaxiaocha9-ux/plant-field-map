@@ -65,7 +65,7 @@ assert(!/C:[\\/]|E:[\\/]|password=|ghp_/.test(document), '发布文件不得含�
 assert(!/src=&quot;https:/.test(document), '独立站不依赖外部CDN脚本');
 assert(document.includes('publishedTasks'), '应内嵌负责人发布的任务');
 // Isolated fixtures are served from memory, never saved into production task data.
-const fixture = { date: '2026-10-27', label: '10月26日晚／10月27日早 · 仅展示已录入盆位的8/8株', tasks: [
+const fixture = { date: '2026-10-27', label: '10月26日晚／10月27日早 · 仅展示已录入盆位的8/8株', showPreparation:true, tasks: [
   { area: '第一片区', id: '49', flower: '99', evening: '红线；去雄；套袋', morning: '接157花粉（父本第99朵）；重新套袋，红线' },
   { area: '第一片区', id: '792', flower: '99', evening: '已完成：红线；去雄；套袋', morning: '接157花粉（父本第99朵）；重新套袋，红线' },
   { area: '第一片区', id: '157', flower: '99', evening: '不处理（保留雄蕊，不套袋）', morning: '给49供粉（母本第99朵）；给792供粉（母本第99朵）' },
@@ -181,7 +181,8 @@ assert.throws(() => validateConfig({ ...fixture, tasks: fixture.tasks.filter(t =
       assert.equal(await app.getAttribute('data-task-plants'), String(taskSummary.plants));
       assert.equal(await app.getAttribute('data-pairs'), String(taskSummary.crosses));
       for (const phase of ['evening', 'morning']) {
-        if(currentTasks.acknowledgedPhases?.includes(phase)){assert.equal(await frame.locator('#pf-phase option[value="'+phase+'"]').isDisabled(),true);continue;}
+        const legacy=currentTasks.showPreparation===true;
+        if((legacy&&currentTasks.acknowledgedPhases?.includes(phase))||(!legacy&&phase==='evening')){assert.equal(await frame.locator('#pf-phase option[value="'+phase+'"]').isDisabled(),true);continue;}
         await frame.locator('#pf-phase').selectOption(phase);
         assert.equal(await frame.locator('#pf-phase option:checked').innerText(),labels[phase].replace(/晚$/,' 授粉前处理').replace(/早$/,' 授粉处理'));
         assert.equal(await app.getAttribute('data-active-tasks'), String(taskSummary.active[phase]));

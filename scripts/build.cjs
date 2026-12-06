@@ -20,6 +20,7 @@ const archiveDir=path.join(root,'src/batches');
 const archives=fs.existsSync(archiveDir)?fs.readdirSync(archiveDir).filter(n=>/^\d{4}-\d{2}-\d{2}\.json$/.test(n)).map(n=>JSON.parse(fs.readFileSync(path.join(archiveDir,n),'utf8'))):[];
 for(const a of archives){const oldLayout=new Map(ids);for(const t of a.tasks)oldLayout.set(t.id,t.area);validateConfig(a,oldLayout);}
 const history=archives.map(a=>({date:a.date,url:'batch-'+a.date+'.html'}));
+const flowerSequences=require('./flower-sequences.cjs').readFlowerSequences(path.join(root,'src'));
 const measurements=JSON.parse(fs.readFileSync(path.join(root,'src/measurement-tasks.json'),'utf8'));
 const {validateMeasurements}=require('./measurement-data.cjs');const measurementSummary=validateMeasurements(measurements,ids);
 for(const [id,p]of Object.entries(identities.plants))if(!ids.has(id)||!['B','F','Z'].includes(p.colorCode))throw Error('编号显示映射无效：'+id);
@@ -45,6 +46,7 @@ document = document.replace(/data-srcdoc="([^"]*)"/, (_, encoded) => {
   inner = inner.replace('/*__MEASUREMENT_TASKS__*/', 'const publishedMeasurements=' + JSON.stringify(measurements).replace(/</g, '\\u003c') + ';');
   inner = inner.replace('/*__PLANT_IDENTITIES__*/', 'const plantIdentities=' + JSON.stringify(identities.plants).replace(/</g, '\\u003c') + ';');
   inner = inner.replace('/*__PICK_CAP__*/', 'const pickCap=' + JSON.stringify(pickCap.plants).replace(/</g, '\\u003c') + ';');
+  inner = inner.replace('/*__FLOWER_SEQUENCES__*/', 'const publishedFlowerSequences=' + JSON.stringify(flowerSequences) + ';');
   inner = inner.replace(/<i data-lucide="search"[^>]*><\/i>/g, '<span aria-hidden="true">⌕</span>');
   inner = inner.replace(/<i data-lucide="rotate-ccw"[^>]*><\/i>/g, '<span aria-hidden="true">↺</span>');
   inner = inner.replace(/lang="en"/g, 'lang="zh-CN"');
