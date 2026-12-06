@@ -343,7 +343,7 @@
     const validPlantMetrics=m=>Object.keys(plantMetricNames).every(k=>m?.[k]!==''&&m?.[k]!==undefined&&Number.isFinite(Number(m[k]))&&(k==='health'?Number.isInteger(Number(m[k]))&&+m[k]>=1&&+m[k]<=3:['leaves','branches'].includes(k)?Number.isInteger(Number(m[k]))&&+m[k]>=0:+m[k]>0));
     const cleanMetrics=value=>Object.fromEntries(Object.keys({...metricNames,...plantMetricNames}).map(k=>[k,String(value?.[k]??'').slice(0,60)]));
     const measurePending=t=>needsAction(t)&&/测量|采样|摘取/.test(t[phase]||'');
-    const flowerId=t=>{if(!t)return'';if(t.recordType==='plant')return displayId(t.id)+' · 植株';if(new RegExp('^'+escapeId(t.id)+'-[BFZ]'+t.flower+'$').test(normId(t.flowerId)))return displayId(normId(t.flowerId));const c=typeof plantIdentities==='undefined'?null:plantIdentities[t.id]?.colorCode;return c?displayId(t.id)+'-'+c+t.flower:displayId(t.id)+' · '+t.flower;};
+    const flowerId=t=>{if(!t)return'';if(t.recordType==='plant')return displayId(t.id)+' · 植株';if(new RegExp('^'+escapeId(t.id)+'-[BFZ]'+t.flower+'$').test(normId(t.flowerId)))return displayId(normId(t.flowerId));const c=typeof plantIdentities==='undefined'?null:plantIdentities[t.id]?.colorCode;return c?displayId(t.id)+'-'+c+t.flower:displayId(t.id)+'-色待确认'+t.flower;};
     const kindNames={cross:'人工异交',donor:'供粉',auto:'自主自交',hand:'人工自交',open:'自然开放',measure:'摘取测量',other:'其他'};
     const actualOptions=[...Object.values(kindNames),'花药未开裂'];
     const phaseActualOptions=(when=phase)=>when==='colorcheck'?['紫色','粉色','白色']:measurementMode(when)?['生长测量']:when==='evening'?['去雄、套袋、红线','不去雄、套袋、黄线','不去雄、套袋、绿线','不去雄、不套袋、白线','不处理','其他']:actualOptions;
