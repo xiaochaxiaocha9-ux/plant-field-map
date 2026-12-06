@@ -9,9 +9,14 @@ const fixture={...live,showPreparation:false,acknowledgedPhases:['morning','even
 ]};
 const pageHtml=html.replace(embed('publishedTasks',live),embed('publishedTasks',fixture))
   .replace(embed('publishedFlowerSequences',sequences),embed('publishedFlowerSequences',{59:15,'868(2)':6,'868':11}));
+const midnight=+new Date(live.date+'T00:00:00+08:00');
+const transitionHtml=html.replace(embed('publishedTasks',live),()=>embed('publishedTasks',{
+  ...fixture,showPreparation:true,showPreparationBefore:fixture.date,acknowledgedPhases:[],
+})+encode('const realNow=Date.now.bind(Date),clockShift='+(midnight-5000)+'-realNow();Date.now=()=>realNow()+clockShift;'));
 assert.notEqual(pageHtml,html);
+assert.notEqual(transitionHtml,html);
 (async()=>{
- const server=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html;charset=utf-8');r.end(pageHtml);});
+ const server=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html;charset=utf-8');r.end(q.url==='/transition'?transitionHtml:pageHtml);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader']});
@@ -26,7 +31,9 @@ assert.notEqual(pageHtml,html);
   assert(await f.locator('#pf-phase option[value="evening"]').isDisabled());
   assert.equal(await f.locator('#pf-task-list .pf-task-row').count(),0,'收录锁只作用于原待办');
   assert(await f.locator('#pf-add-flower').isVisible());assert(await f.locator('#pf-add-bud').isVisible());
-  assert(await f.locator('#pf-entry-tools').evaluate(el=>el.previousElementSibling.id==='pf-new-flowers'&&el.nextElementSibling.classList.contains('pf-general-note')),'两个新增按钮位于清单下方、总备注上方');
+  assert(await f.locator('#pf-entry-tools').evaluate(el=>el.previousElementSibling.querySelector('#pf-task-title')&&el.nextElementSibling.id==='pf-task-list'),'两个新增按钮位于日期标题和清单之间');
+  const flowerButton=await f.locator('#pf-add-flower').boundingBox(),budButton=await f.locator('#pf-add-bud').boundingBox();
+  assert(flowerButton.y===budButton.y&&flowerButton.x+flowerButton.width<=budButton.x,'手机上两个按钮并排显示');
   async function start(kind,id,n){
    await f.locator(kind==='苞'?'#pf-add-bud':'#pf-add-flower').click();
    await draft.getByLabel('新花'+kind+'植株编号',{exact:true}).fill(id);
@@ -60,7 +67,19 @@ assert.notEqual(pageHtml,html);
   await f.locator('#pf-copy-feedback').click();const following=await f.locator('#pf-feedback-text').inputValue();
   assert.match(following,new RegExp(new Date(+day+86400000).toISOString().slice(0,10)+' 授粉处理'));
   assert.match(following,/18：新增花朵；自然开放；未标完成/);assert.doesNotMatch(following,/16：|17：/);
+  const overnight=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
+  overnight.on('pageerror',e=>errors.push(e.message));
+  // The transition fixture offsets the iframe clock before the app starts.
+  await overnight.goto('http://127.0.0.1:'+server.address().port+'/transition');
+  const night=overnight.frameLocator('iframe'),phase=night.locator('#pf-phase');
+  await night.locator('#plant-field-3d[data-feedback-loaded="true"]').waitFor();
+  assert.equal(await phase.inputValue(),'evening');assert(await phase.locator('option[value="evening"]').isEnabled());
+  await night.locator('#pf-add-bud').waitFor({state:'visible',timeout:12000});
+  assert.equal(await phase.inputValue(),'morning');assert(await phase.locator('option[value="evening"]').isDisabled());
+  assert(await night.locator('#pf-add-flower').isVisible());
+  const batchDay=new Date(live.date+'T00:00:00Z'),displayDay=(batchDay.getUTCMonth()+1)+'月'+batchDay.getUTCDate()+'日';
+  assert.match(await night.locator('#pf-task-title').innerText(),new RegExp('^'+displayDay+' 授粉处理'));
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,tests:['mobile unified entry','phase acknowledgement and old batch do not lock insertion','shared per-plant sequence','abandoned drafts do not use a number','reload and next-day continuation','secondary plant IDs stay distinct','reported flower vs unopened bud and correct date']}));
+  console.log(JSON.stringify({passed:true,tests:['mobile unified entry above list','Beijing midnight cutover retains prior evening only','phase acknowledgement and old batch do not lock insertion','shared per-plant sequence','abandoned drafts do not use a number','reload and next-day continuation','secondary plant IDs stay distinct','reported flower vs unopened bud and correct date']}));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(err=>{console.error(err);process.exitCode=1;});

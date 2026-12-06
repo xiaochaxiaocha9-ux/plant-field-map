@@ -12,14 +12,15 @@ const sourceHash=require('crypto').createHash('sha256').update(fs.readFileSync(p
  await draft.locator('[aria-label="新花朵植株编号"]').fill('59');
  await draft.locator('[aria-label="新花朵实际处理"]').selectOption('自然开放');
  const add=draft.getByRole('button',{name:'添加到清单'});
- await add.scrollIntoViewIfNeeded();await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+ await add.scrollIntoViewIfNeeded();const addBox=await add.boundingBox();
+ await page.evaluate(y=>scrollBy(0,y-24),addBox.y);
  const before=await page.evaluate(()=>scrollY);await add.click();await page.waitForTimeout(200);const after=await page.evaluate(()=>scrollY);
- assert(Math.abs(after-before)<5,'在页底添加后也不应跳转，前后滚动：'+before+' → '+after);
+ assert(Math.abs(after-before)<5,'添加后不应跳转，前后滚动：'+before+' → '+after);
  const newRow=f.locator('#pf-new-flowers .pf-new-row');assert.equal(await newRow.count(),1);assert.equal(await newRow.getAttribute('data-done'),'false');
  const done=newRow.getByRole('button',{name:'完成',exact:true});await done.evaluate(el=>el.focus({preventScroll:true}));await page.keyboard.press('Enter');
  await page.waitForFunction(()=>document.body.style.minHeight==='');
  assert.equal(await newRow.getAttribute('data-done'),'true');
  const afterDone=await page.evaluate(()=>scrollY),box=await newRow.boundingBox();
- assert(afterDone<after-5&&box.y>=0&&box.y+box.height<=800,'点完成才定位到已完成条目');
+ assert(Math.abs(afterDone-after)>5&&box.y>=0&&box.y+box.height<=800,'点完成才定位到已完成条目');
  console.log(JSON.stringify({passed:true,rows:heights.length,maxCollapsedHeight:Math.max(...heights),scrollBefore:before,scrollAfter:after,scrollAfterDone:afterDone,notesPreserved:true}));
  }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

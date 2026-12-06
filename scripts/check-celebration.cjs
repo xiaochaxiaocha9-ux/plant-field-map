@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8'),published=require('../src/daily-tasks.json');
-const fixture={...published,showPreparation:true,acknowledgedPhases:[],tasks:[
+const fixture={...published,showPreparation:true,showPreparationBefore:undefined,acknowledgedPhases:[],tasks:[
  {id:'59',flower:'990',area:'第一片区',evening:'绿线；套袋；不去雄',morning:'自主自交：保持套袋，不人工授粉'},
  {id:'56',flower:'990',area:'第一片区',evening:'黄线；套袋；不去雄',morning:'人工自交：本花花粉授柱头，重新套袋'},
  {id:'49',flower:'990',area:'第一片区',evening:'不处理（保留雄蕊，不套袋）',morning:'自然开放'}]};
