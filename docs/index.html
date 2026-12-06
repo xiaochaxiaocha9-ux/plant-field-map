@@ -8,7 +8,7 @@
 <title>同质园 · 盆位与处理</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:0;background:#101318}iframe{display:block;width:100%;height:100vh;margin:0 auto;border:0}</style>
 
-<meta name="plant-source-sha256" content="aa0945b2f51eac27609a2282ceec33f1f131f4187b2a927a5d28a64295b540a8"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
+<meta name="plant-source-sha256" content="aa672cda6a393f8e631208bad5daf9c19ebba9d8f9a916dcb2b487eef749ffad"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="同质园 · 盆位与处理" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-visualize-standalone&gt;
@@ -2193,8 +2193,11 @@ html&gt;body{padding:0}&lt;/style&gt;
         accepted[key]={...value,plan:value.plan.slice(0,800),done:value.done===true,note:String(value.note||'').slice(0,240),operator:String(value.operator||'').slice(0,20),measurements:String(value.measurements||'').slice(0,500),metrics:cleanMetrics(value.metrics),operatedAt:/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(value.operatedAt||'')?value.operatedAt:'',actual:String(value.actual||''),linkedBy:String(value.linkedBy||'').slice(0,100),updatedAt:Number.isFinite(Date.parse(value.updatedAt))?String(value.updatedAt).slice(0,30):'',completedAt:Number.isFinite(Date.parse(value.completedAt))?String(value.completedAt).slice(0,30):''};
       }feedback=feedbackDirtyBeforeLoad?{...accepted,...feedback}:accepted;feedbackReady=true;initializePickBaseline();root.dataset.feedbackLoaded='true';refresh();if(feedbackDirtyBeforeLoad){feedbackDirtyBeforeLoad=false;persistFeedback();}
     }
+    let flowerEditorHold;
+    function releaseFlowerEditorHeight(){clearTimeout(flowerEditorHold);root.style.removeProperty('min-height');}
     window.addEventListener('message',event=&gt;{
       if(event.source!==window.parent)return;
+      if(event.data?.type==='plant-flower-scroll-held')releaseFlowerEditorHeight();
       if(event.data?.type==='plant-feedback-state')acceptFeedback(event.data.entries);
       if(event.data?.type==='plant-feedback-saved')$('#pf-feedback-message').textContent='已保存；做完后复制反馈';
       if(event.data?.type==='plant-feedback-save-error')$('#pf-feedback-message').textContent='本机保存失败，请保留截图';
@@ -2614,8 +2617,13 @@ html&gt;body{padding:0}&lt;/style&gt;
             newDraftKey='';renderNewFlowers();return true;
           };
           const addToList=document.createElement('button');addToList.type='button';addToList.textContent='添加到清单';
-          const capture=()=&gt;parent.postMessage({type:'plant-flower-scroll-capture'},'*');addToList.addEventListener('pointerdown',capture);addToList.addEventListener('keydown',e=&gt;{if(e.key==='Enter'||e.key===' ')capture();});
-          addToList.addEventListener('click',()=&gt;{const x=window.scrollX,y=window.scrollY;if(!finish()){if(!assigned)$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';}else{requestAnimationFrame(()=&gt;window.scrollTo(x,y));parent.postMessage({type:'plant-flower-scroll-restore'},'*');}});
+          addToList.addEventListener('click',()=&gt;{
+            // Keep the iframe tall until the host preserves its current scroll range.
+            root.style.minHeight=Math.ceil(root.getBoundingClientRect().height)+'px';
+            if(!finish()){releaseFlowerEditorHeight();if(!assigned)$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';return;}
+            flowerEditorHold=setTimeout(releaseFlowerEditorHeight,500);
+            parent.postMessage({type:'plant-flower-scroll-restore'},'*');
+          });
           editor.append(addToList);
           if(assigned){
             const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消新增';cancel.onclick=()=&gt;{delete feedback[key];newDraftKey='';persistFeedback();renderNewFlowers();};editor.append(cancel);
@@ -2623,7 +2631,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           draftHost.append(editor);continue;
         }
         const row=document.createElement('div');row.className='pf-task-row pf-new-row';row.dataset.newKey=key;const main=document.createElement('button');main.type='button';main.className='pf-task-main cursor-interaction';const code=document.createElement('span'),short=document.createElement('span');code.className='pf-task-code';short.className='pf-task-short';main.append(code,short);main.addEventListener('click',()=&gt;{const id=normId(feedback[key].id);if(layout.has(id))selectPlant(id);});row.append(main);
-        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=locked;done.addEventListener('click',()=&gt;{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});if(!wasComplete&amp;&amp;flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
+        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=locked;done.addEventListener('click',()=&gt;{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});parent.postMessage({type:'plant-flower-scroll-complete',top:row.getBoundingClientRect().top},'*');if(!wasComplete&amp;&amp;flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
         const more=document.createElement('details');more.className='pf-task-more';const summary=document.createElement('summary');summary.setAttribute('aria-label','编辑'+entryName);more.append(summary,editor);row.append(more);refreshRow=()=&gt;{const saved=feedback[key];code.textContent=saved.flowerId|| (saved.id?displayId(normId(saved.id))+' · 花号待核':entryName+' · 编号待填');short.textContent=(assigned?entryName+' · ':'')+(saved.actual?actualOptionLabel(saved.actual,entryPhase):'处理待填');done.textContent=saved.done?'已完成':'完成';done.setAttribute('aria-pressed',String(!!saved.done));row.dataset.done=String(!!saved.done);};refreshRow();host.append(row);
       }
     }
@@ -3578,12 +3586,34 @@ html&gt;body{padding:0}&lt;/style&gt;
 </script>
 <script>
 const feedbackFrame=document.getElementById('codex-visualization');
-let flowerScrollAnchor=null;
+let flowerScrollFloor=null;
+function clearFlowerScrollFloor(){
+  flowerScrollFloor=null;
+  document.body.style.removeProperty('min-height');
+  document.body.style.removeProperty('overflow-anchor');
+}
+window.addEventListener('scroll',()=>{
+  if(flowerScrollFloor===null||scrollY>=flowerScrollFloor-1)return;
+  const naturalLimit=feedbackFrame.getBoundingClientRect().bottom+scrollY-document.documentElement.clientHeight;
+  if(scrollY<=naturalLimit)clearFlowerScrollFloor();
+},{passive:true});
 feedbackFrame.addEventListener('load',()=>{try{feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:JSON.parse(localStorage.getItem('plant-field-feedback-v1')||'{}')},'*');feedbackFrame.contentWindow.postMessage({type:'plant-operator-state',value:localStorage.getItem('plant-field-operator-v1')||''},'*');}catch(e){feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:{}},'*');feedbackFrame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}});
 window.addEventListener('message', event => {
   const frame=document.getElementById('codex-visualization'),data=event.data;
-  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-capture'){flowerScrollAnchor={x:scrollX,y:scrollY};return;}
-  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-restore'&&flowerScrollAnchor){const anchor=flowerScrollAnchor;flowerScrollAnchor=null;requestAnimationFrame(()=>scrollTo(anchor.x,anchor.y));return;}
+  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-restore'){
+    // A collapsed editor may leave the old viewport past the new page bottom.
+    flowerScrollFloor=scrollY;
+    document.body.style.minHeight=Math.ceil(flowerScrollFloor+document.documentElement.clientHeight)+'px';
+    document.body.style.overflowAnchor='none';
+    frame.contentWindow.postMessage({type:'plant-flower-scroll-held'},'*');
+    return;
+  }
+  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-complete'&&Number.isFinite(data.top)&&data.top>=0){
+    const top=frame.getBoundingClientRect().top+scrollY+data.top;
+    clearFlowerScrollFloor();
+    scrollTo({top:Math.max(0,top-document.documentElement.clientHeight/3),behavior:'instant'});
+    return;
+  }
   if(event.source===frame.contentWindow&&data?.type==='plant-batch-open'&&["2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06"].includes(data.date)){location.href=new URL('batch-'+data.date+'.html',location.href).href;return;}
   if(event.source===frame.contentWindow&&data?.type==='plant-feedback-copy'&&typeof data.text==='string'&&data.text.length<=250000&&Number.isSafeInteger(data.requestId)){
     Promise.resolve().then(()=>navigator.clipboard.writeText(data.text)).then(()=>frame.contentWindow.postMessage({type:'plant-feedback-copied',requestId:data.requestId},'*')).catch(()=>frame.contentWindow.postMessage({type:'plant-feedback-copy-error',requestId:data.requestId},'*'));

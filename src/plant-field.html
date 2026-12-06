@@ -379,8 +379,11 @@
         accepted[key]={...value,plan:value.plan.slice(0,800),done:value.done===true,note:String(value.note||'').slice(0,240),operator:String(value.operator||'').slice(0,20),measurements:String(value.measurements||'').slice(0,500),metrics:cleanMetrics(value.metrics),operatedAt:/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(value.operatedAt||'')?value.operatedAt:'',actual:String(value.actual||''),linkedBy:String(value.linkedBy||'').slice(0,100),updatedAt:Number.isFinite(Date.parse(value.updatedAt))?String(value.updatedAt).slice(0,30):'',completedAt:Number.isFinite(Date.parse(value.completedAt))?String(value.completedAt).slice(0,30):''};
       }feedback=feedbackDirtyBeforeLoad?{...accepted,...feedback}:accepted;feedbackReady=true;initializePickBaseline();root.dataset.feedbackLoaded='true';refresh();if(feedbackDirtyBeforeLoad){feedbackDirtyBeforeLoad=false;persistFeedback();}
     }
+    let flowerEditorHold;
+    function releaseFlowerEditorHeight(){clearTimeout(flowerEditorHold);root.style.removeProperty('min-height');}
     window.addEventListener('message',event=>{
       if(event.source!==window.parent)return;
+      if(event.data?.type==='plant-flower-scroll-held')releaseFlowerEditorHeight();
       if(event.data?.type==='plant-feedback-state')acceptFeedback(event.data.entries);
       if(event.data?.type==='plant-feedback-saved')$('#pf-feedback-message').textContent='已保存；做完后复制反馈';
       if(event.data?.type==='plant-feedback-save-error')$('#pf-feedback-message').textContent='本机保存失败，请保留截图';
@@ -800,8 +803,13 @@
             newDraftKey='';renderNewFlowers();return true;
           };
           const addToList=document.createElement('button');addToList.type='button';addToList.textContent='添加到清单';
-          const capture=()=>parent.postMessage({type:'plant-flower-scroll-capture'},'*');addToList.addEventListener('pointerdown',capture);addToList.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')capture();});
-          addToList.addEventListener('click',()=>{const x=window.scrollX,y=window.scrollY;if(!finish()){if(!assigned)$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';}else{requestAnimationFrame(()=>window.scrollTo(x,y));parent.postMessage({type:'plant-flower-scroll-restore'},'*');}});
+          addToList.addEventListener('click',()=>{
+            // Keep the iframe tall until the host preserves its current scroll range.
+            root.style.minHeight=Math.ceil(root.getBoundingClientRect().height)+'px';
+            if(!finish()){releaseFlowerEditorHeight();if(!assigned)$('#pf-feedback-message').textContent='请先填写植株编号并选择处理';return;}
+            flowerEditorHold=setTimeout(releaseFlowerEditorHeight,500);
+            parent.postMessage({type:'plant-flower-scroll-restore'},'*');
+          });
           editor.append(addToList);
           if(assigned){
             const cancel=document.createElement('button');cancel.type='button';cancel.textContent='取消新增';cancel.onclick=()=>{delete feedback[key];newDraftKey='';persistFeedback();renderNewFlowers();};editor.append(cancel);
@@ -809,7 +817,7 @@
           draftHost.append(editor);continue;
         }
         const row=document.createElement('div');row.className='pf-task-row pf-new-row';row.dataset.newKey=key;const main=document.createElement('button');main.type='button';main.className='pf-task-main cursor-interaction';const code=document.createElement('span'),short=document.createElement('span');code.className='pf-task-code';short.className='pf-task-short';main.append(code,short);main.addEventListener('click',()=>{const id=normId(feedback[key].id);if(layout.has(id))selectPlant(id);});row.append(main);
-        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=locked;done.addEventListener('click',()=>{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});if(!wasComplete&&flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
+        const done=document.createElement('button');done.type='button';done.className='pf-task-done cursor-interaction';done.disabled=locked;done.addEventListener('click',()=>{const wasComplete=flowerChecklistComplete(),previous=feedback[key],now=new Date().toISOString();previous.done=!previous.done;previous.completedAt=previous.done?now:'';previous.updatedAt=now;refreshRow();persistFeedback();if(previous.done){row.scrollIntoView({block:'nearest'});parent.postMessage({type:'plant-flower-scroll-complete',top:row.getBoundingClientRect().top},'*');if(!wasComplete&&flowerChecklistComplete())showCompletionCelebration();}});row.append(done);
         const more=document.createElement('details');more.className='pf-task-more';const summary=document.createElement('summary');summary.setAttribute('aria-label','编辑'+entryName);more.append(summary,editor);row.append(more);refreshRow=()=>{const saved=feedback[key];code.textContent=saved.flowerId|| (saved.id?displayId(normId(saved.id))+' · 花号待核':entryName+' · 编号待填');short.textContent=(assigned?entryName+' · ':'')+(saved.actual?actualOptionLabel(saved.actual,entryPhase):'处理待填');done.textContent=saved.done?'已完成':'完成';done.setAttribute('aria-pressed',String(!!saved.done));row.dataset.done=String(!!saved.done);};refreshRow();host.append(row);
       }
     }

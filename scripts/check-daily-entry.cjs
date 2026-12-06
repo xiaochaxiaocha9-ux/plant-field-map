@@ -26,6 +26,7 @@ assert.notEqual(pageHtml,html);
   assert(await f.locator('#pf-phase option[value="evening"]').isDisabled());
   assert.equal(await f.locator('#pf-task-list .pf-task-row').count(),0,'收录锁只作用于原待办');
   assert(await f.locator('#pf-add-flower').isVisible());assert(await f.locator('#pf-add-bud').isVisible());
+  assert(await f.locator('#pf-entry-tools').evaluate(el=>el.previousElementSibling.id==='pf-new-flowers'&&el.nextElementSibling.classList.contains('pf-general-note')),'两个新增按钮位于清单下方、总备注上方');
   async function start(kind,id,n){
    await f.locator(kind==='苞'?'#pf-add-bud':'#pf-add-flower').click();
    await draft.getByLabel('新花'+kind+'植株编号',{exact:true}).fill(id);
@@ -37,7 +38,7 @@ assert.notEqual(pageHtml,html);
   await start('朵','59',16);
   await draft.locator('select').selectOption('自然开放');await add();
   assert.equal(await rows.count(),1);
-  assert.match(await rows.first().innerText(),/59(?:-[BFZ]| · )16/);
+  assert.match(await rows.first().locator('.pf-task-code').innerText(),/^59-(?:[BFZ]|色待确认)16$/);
   assert.equal(await rows.first().getAttribute('data-done'),'false');
   await rows.first().getByRole('button',{name:'完成',exact:true}).click();await f.locator('#pf-completion-dialog button').click();
   await page.reload();await ready();

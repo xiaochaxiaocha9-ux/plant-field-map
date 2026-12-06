@@ -60,12 +60,34 @@ document = document.replace('height:calc(100vh - 2rem)', 'height:100vh');
 document = document.replace('</head>', '<meta name="plant-source-sha256" content="'+crypto.createHash('sha256').update(raw).digest('hex')+'"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>');
 document = document.replace('</body>', `<script>
 const feedbackFrame=document.getElementById('codex-visualization');
-let flowerScrollAnchor=null;
+let flowerScrollFloor=null;
+function clearFlowerScrollFloor(){
+  flowerScrollFloor=null;
+  document.body.style.removeProperty('min-height');
+  document.body.style.removeProperty('overflow-anchor');
+}
+window.addEventListener('scroll',()=>{
+  if(flowerScrollFloor===null||scrollY>=flowerScrollFloor-1)return;
+  const naturalLimit=feedbackFrame.getBoundingClientRect().bottom+scrollY-document.documentElement.clientHeight;
+  if(scrollY<=naturalLimit)clearFlowerScrollFloor();
+},{passive:true});
 feedbackFrame.addEventListener('load',()=>{try{feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:JSON.parse(localStorage.getItem('plant-field-feedback-v1')||'{}')},'*');feedbackFrame.contentWindow.postMessage({type:'plant-operator-state',value:localStorage.getItem('plant-field-operator-v1')||''},'*');}catch(e){feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:{}},'*');feedbackFrame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}});
 window.addEventListener('message', event => {
   const frame=document.getElementById('codex-visualization'),data=event.data;
-  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-capture'){flowerScrollAnchor={x:scrollX,y:scrollY};return;}
-  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-restore'&&flowerScrollAnchor){const anchor=flowerScrollAnchor;flowerScrollAnchor=null;requestAnimationFrame(()=>scrollTo(anchor.x,anchor.y));return;}
+  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-restore'){
+    // A collapsed editor may leave the old viewport past the new page bottom.
+    flowerScrollFloor=scrollY;
+    document.body.style.minHeight=Math.ceil(flowerScrollFloor+document.documentElement.clientHeight)+'px';
+    document.body.style.overflowAnchor='none';
+    frame.contentWindow.postMessage({type:'plant-flower-scroll-held'},'*');
+    return;
+  }
+  if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-complete'&&Number.isFinite(data.top)&&data.top>=0){
+    const top=frame.getBoundingClientRect().top+scrollY+data.top;
+    clearFlowerScrollFloor();
+    scrollTo({top:Math.max(0,top-document.documentElement.clientHeight/3),behavior:'instant'});
+    return;
+  }
   if(event.source===frame.contentWindow&&data?.type==='plant-batch-open'&&${JSON.stringify(history.map(a=>a.date))}.includes(data.date)){location.href=new URL('batch-'+data.date+'.html',location.href).href;return;}
   if(event.source===frame.contentWindow&&data?.type==='plant-feedback-copy'&&typeof data.text==='string'&&data.text.length<=250000&&Number.isSafeInteger(data.requestId)){
     Promise.resolve().then(()=>navigator.clipboard.writeText(data.text)).then(()=>frame.contentWindow.postMessage({type:'plant-feedback-copied',requestId:data.requestId},'*')).catch(()=>frame.contentWindow.postMessage({type:'plant-feedback-copy-error',requestId:data.requestId},'*'));
