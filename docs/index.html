@@ -8,7 +8,7 @@
 <title>同质园 · 盆位与处理</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:0;background:#101318}iframe{display:block;width:100%;height:100vh;margin:0 auto;border:0}</style>
 
-<meta name="plant-source-sha256" content="1f7a09226df9d89a72941607094fa508722d07a49d49323d7b9f450faaa8c06e"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
+<meta name="plant-source-sha256" content="869163bd8e2e26ababa4d0a94e5e533914f2e0c9b737929e8f6ea398229833f1"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="同质园 · 盆位与处理" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-visualize-standalone&gt;
@@ -2591,7 +2591,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       for(const [key,value] of entries){
         const assigned=!!value.numbered,bud=value.entryKind?value.entryKind==='bud':phase==='evening',entryPhase=bud?'evening':'morning';
         const entryName=bud?'新花苞':'新花朵',isDraft=key===newDraftKey,editor=document.createElement('div'),fields={},locked=archiveMode||(!dailyEntry()&amp;&amp;expired());editor.className='pf-task-editor';
-        const add=(name,label,type='text')=&gt;{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement(type==='select'?'select':'input');if(type==='select'){for(const text of [...new Set(['',...phaseActualOptions(entryPhase),value.actual||''])]){const option=document.createElement('option');option.value=text;option.textContent=text?actualOptionLabel(text,entryPhase):'请选择处理';input.append(option);}}else{input.type=type;if(type==='number'){input.min='0';input.step=['leaves','branches','flowerNumber'].includes(name)?'1':'any';}}input.setAttribute('aria-label',entryName+label);input.value=value[name]??value.metrics?.[name]??'';input.disabled=locked;wrap.append(input);editor.append(wrap);fields[name]=input;};
+        const entryOptions=[...new Set([...phaseActualOptions(entryPhase),...(bud?['摘取测量']:[])])];
+        const add=(name,label,type='text')=&gt;{const wrap=document.createElement('label');wrap.textContent=label;const input=document.createElement(type==='select'?'select':'input');if(type==='select'){for(const text of [...new Set(['',...entryOptions,value.actual||''])]){const option=document.createElement('option');option.value=text;option.textContent=text?actualOptionLabel(text,entryPhase):'请选择处理';input.append(option);}}else{input.type=type;if(type==='number'){input.min='0';input.step=['leaves','branches','flowerNumber'].includes(name)?'1':'any';}}input.setAttribute('aria-label',entryName+label);input.value=value[name]??value.metrics?.[name]??'';input.disabled=locked;wrap.append(input);editor.append(wrap);fields[name]=input;};
         add('id','植株编号');if(assigned){add('flowerNumber','花序（自动，可校正）','number');fields.flowerNumber.min='1';fields.flowerNumber.inputMode='numeric';fields.id.readOnly=fields.flowerNumber.readOnly=!isDraft;}else add('flowerId','花号（可暂空）');
         add('actual','实际处理','select');add('position','植株上的位置（选填）');if(!bud)for(const [name,label]of Object.entries({corolla1:metricNames.corolla1,corolla2:metricNames.corolla2}))add(name,label,'number');add('note','备注');
         const seqHint=document.createElement('p');seqHint.className='pf-entry-hint';seqHint.setAttribute('role','status');
