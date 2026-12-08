@@ -8,7 +8,7 @@
 <title>同质园 · 盆位与处理</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:0;background:#101318}iframe{display:block;width:100%;height:100vh;margin:0 auto;border:0}</style>
 
-<meta name="plant-source-sha256" content="ed6ebbb84c6854426ded828623560b249daa13e6eea895d8b7b10a7998d89cf7"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
+<meta name="plant-source-sha256" content="1f7a09226df9d89a72941607094fa508722d07a49d49323d7b9f450faaa8c06e"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="同质园 · 盆位与处理" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-visualize-standalone&gt;
@@ -2599,10 +2599,11 @@ html&gt;body{padding:0}&lt;/style&gt;
           if(!assigned||!isDraft)return;
           const id=sequenceId(fields.id.value),n=Number(fields.flowerNumber.value);
           if(!validSequenceId(id)){seqHint.textContent='请输入植株编号，花朵和花苞共用同一编号序列。';return;}
+          if(!layout.has(id)){seqHint.textContent='该植株不存在（区位图未录入此编号），请核对植株编号。';return;}
           const high=knownFlowerNumber(id,key);
           seqHint.textContent=(n&gt;0?flowerId({id,flower:n})+' · ':'')+(high?'已知最后花序 '+high:'网页和本机未查到旧花号；如总表已有记录，请按总表校正。');
         };
-        if(assigned&amp;&amp;isDraft){editor.append(seqHint);showSequence();fields.id.addEventListener('input',()=&gt;{const id=sequenceId(fields.id.value);fields.flowerNumber.value=validSequenceId(id)?String(knownFlowerNumber(id,key)+1):'';});}
+        if(assigned&amp;&amp;isDraft){editor.append(seqHint);showSequence();fields.id.addEventListener('input',()=&gt;{const id=sequenceId(fields.id.value);fields.flowerNumber.value=validSequenceId(id)&amp;&amp;layout.has(id)?String(knownFlowerNumber(id,key)+1):'';});}
         let refreshRow=()=&gt;{};
         const update=()=&gt;{
           const previous=feedback[key],id=sequenceId(fields.id.value).slice(0,30),n=Number(fields.flowerNumber?.value);

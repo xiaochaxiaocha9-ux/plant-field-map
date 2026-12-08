@@ -785,10 +785,11 @@
           if(!assigned||!isDraft)return;
           const id=sequenceId(fields.id.value),n=Number(fields.flowerNumber.value);
           if(!validSequenceId(id)){seqHint.textContent='请输入植株编号，花朵和花苞共用同一编号序列。';return;}
+          if(!layout.has(id)){seqHint.textContent='该植株不存在（区位图未录入此编号），请核对植株编号。';return;}
           const high=knownFlowerNumber(id,key);
           seqHint.textContent=(n>0?flowerId({id,flower:n})+' · ':'')+(high?'已知最后花序 '+high:'网页和本机未查到旧花号；如总表已有记录，请按总表校正。');
         };
-        if(assigned&&isDraft){editor.append(seqHint);showSequence();fields.id.addEventListener('input',()=>{const id=sequenceId(fields.id.value);fields.flowerNumber.value=validSequenceId(id)?String(knownFlowerNumber(id,key)+1):'';});}
+        if(assigned&&isDraft){editor.append(seqHint);showSequence();fields.id.addEventListener('input',()=>{const id=sequenceId(fields.id.value);fields.flowerNumber.value=validSequenceId(id)&&layout.has(id)?String(knownFlowerNumber(id,key)+1):'';});}
         let refreshRow=()=>{};
         const update=()=>{
           const previous=feedback[key],id=sequenceId(fields.id.value).slice(0,30),n=Number(fields.flowerNumber?.value);
