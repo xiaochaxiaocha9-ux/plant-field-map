@@ -201,6 +201,381 @@
     },
     "1131": {
       "colorCode": "Z"
+    },
+    "9": {
+      "colorCode": "Z"
+    },
+    "12": {
+      "colorCode": "Z"
+    },
+    "44": {
+      "colorCode": "Z"
+    },
+    "50": {
+      "colorCode": "F"
+    },
+    "52": {
+      "colorCode": "F"
+    },
+    "76": {
+      "colorCode": "F"
+    },
+    "77": {
+      "colorCode": "F"
+    },
+    "103": {
+      "colorCode": "F"
+    },
+    "162": {
+      "colorCode": "F"
+    },
+    "173": {
+      "colorCode": "Z"
+    },
+    "179": {
+      "colorCode": "B"
+    },
+    "183": {
+      "colorCode": "B"
+    },
+    "186": {
+      "colorCode": "Z"
+    },
+    "200": {
+      "colorCode": "Z"
+    },
+    "205": {
+      "colorCode": "Z"
+    },
+    "209": {
+      "colorCode": "Z"
+    },
+    "213": {
+      "colorCode": "F"
+    },
+    "225": {
+      "colorCode": "F"
+    },
+    "228": {
+      "colorCode": "F"
+    },
+    "276": {
+      "colorCode": "F"
+    },
+    "282": {
+      "colorCode": "F"
+    },
+    "286": {
+      "colorCode": "Z"
+    },
+    "333": {
+      "colorCode": "F"
+    },
+    "348": {
+      "colorCode": "F"
+    },
+    "390": {
+      "colorCode": "B"
+    },
+    "404": {
+      "colorCode": "B"
+    },
+    "410": {
+      "colorCode": "B"
+    },
+    "419": {
+      "colorCode": "B"
+    },
+    "434": {
+      "colorCode": "Z"
+    },
+    "441": {
+      "colorCode": "Z"
+    },
+    "459": {
+      "colorCode": "Z"
+    },
+    "482": {
+      "colorCode": "Z"
+    },
+    "587": {
+      "colorCode": "B"
+    },
+    "592": {
+      "colorCode": "B"
+    },
+    "595": {
+      "colorCode": "B"
+    },
+    "616": {
+      "colorCode": "F"
+    },
+    "647": {
+      "colorCode": "F"
+    },
+    "684": {
+      "colorCode": "Z"
+    },
+    "707": {
+      "colorCode": "Z"
+    },
+    "724": {
+      "colorCode": "F"
+    },
+    "725": {
+      "colorCode": "F"
+    },
+    "749": {
+      "colorCode": "B"
+    },
+    "754": {
+      "colorCode": "B"
+    },
+    "758": {
+      "colorCode": "B"
+    },
+    "780": {
+      "colorCode": "B"
+    },
+    "787": {
+      "colorCode": "B"
+    },
+    "802": {
+      "colorCode": "B"
+    },
+    "808": {
+      "colorCode": "B"
+    },
+    "857": {
+      "colorCode": "B"
+    },
+    "866": {
+      "colorCode": "F"
+    },
+    "868(2)": {
+      "colorCode": "F"
+    },
+    "882": {
+      "colorCode": "Z"
+    },
+    "887": {
+      "colorCode": "Z"
+    },
+    "889": {
+      "colorCode": "B"
+    },
+    "897": {
+      "colorCode": "B"
+    },
+    "898": {
+      "colorCode": "B"
+    },
+    "911": {
+      "colorCode": "Z"
+    },
+    "912": {
+      "colorCode": "Z"
+    },
+    "913": {
+      "colorCode": "Z"
+    },
+    "914": {
+      "colorCode": "Z"
+    },
+    "915": {
+      "colorCode": "Z"
+    },
+    "916": {
+      "colorCode": "Z"
+    },
+    "917": {
+      "colorCode": "Z"
+    },
+    "919": {
+      "colorCode": "Z"
+    },
+    "921": {
+      "colorCode": "Z"
+    },
+    "923": {
+      "colorCode": "Z"
+    },
+    "956": {
+      "colorCode": "Z"
+    },
+    "958": {
+      "colorCode": "F"
+    },
+    "960": {
+      "colorCode": "B"
+    },
+    "969": {
+      "colorCode": "Z"
+    },
+    "1015": {
+      "colorCode": "B"
+    },
+    "1044": {
+      "colorCode": "B"
+    },
+    "1066": {
+      "colorCode": "F"
+    },
+    "1068": {
+      "colorCode": "F"
+    },
+    "1097": {
+      "colorCode": "Z"
+    },
+    "1100": {
+      "colorCode": "Z"
+    },
+    "1120": {
+      "colorCode": "Z"
+    },
+    "1122": {
+      "colorCode": "Z"
+    },
+    "1167": {
+      "colorCode": "Z"
+    },
+    "1169": {
+      "colorCode": "Z"
+    },
+    "1188": {
+      "colorCode": "Z"
+    },
+    "661": {
+      "colorCode": "Z"
+    },
+    "868": {
+      "colorCode": "B"
+    },
+    "811": {
+      "colorCode": "B"
+    },
+    "296": {
+      "colorCode": "Z"
+    },
+    "19": {
+      "colorCode": "Z"
+    },
+    "84": {
+      "colorCode": "F"
+    },
+    "433": {
+      "colorCode": "Z"
+    },
+    "910": {
+      "colorCode": "Z"
+    },
+    "229": {
+      "colorCode": "F"
+    },
+    "873": {
+      "colorCode": "F"
+    },
+    "518": {
+      "colorCode": "Z"
+    },
+    "413": {
+      "colorCode": "B"
+    },
+    "896": {
+      "colorCode": "B"
+    },
+    "331": {
+      "colorCode": "F"
+    },
+    "1202": {
+      "colorCode": "Z"
+    },
+    "1170": {
+      "colorCode": "Z"
+    },
+    "1358": {
+      "colorCode": "B"
+    },
+    "342": {
+      "colorCode": "F"
+    },
+    "1010": {
+      "colorCode": "B"
+    },
+    "1305": {
+      "colorCode": "F"
+    },
+    "1088": {
+      "colorCode": "Z"
+    },
+    "1098": {
+      "colorCode": "Z"
+    },
+    "1116": {
+      "colorCode": "Z"
+    },
+    "1118": {
+      "colorCode": "Z"
+    },
+    "1020": {
+      "colorCode": "B"
+    },
+    "294": {
+      "colorCode": "Z"
+    },
+    "293": {
+      "colorCode": "Z"
+    },
+    "1297": {
+      "colorCode": "F"
+    },
+    "676": {
+      "colorCode": "Z"
+    },
+    "711": {
+      "colorCode": "F"
+    },
+    "1367": {
+      "colorCode": "B"
+    },
+    "626": {
+      "colorCode": "F"
+    },
+    "1369": {
+      "colorCode": "B"
+    },
+    "1144": {
+      "colorCode": "B"
+    },
+    "53": {
+      "colorCode": "F"
+    },
+    "942": {
+      "colorCode": "Z"
+    },
+    "1365": {
+      "colorCode": "B"
+    },
+    "544": {
+      "colorCode": "Z"
+    },
+    "1376": {
+      "colorCode": "B"
+    },
+    "1253": {
+      "colorCode": "Z"
+    },
+    "1089": {
+      "colorCode": "Z"
+    },
+    "1298": {
+      "colorCode": "F"
+    },
+    "1263": {
+      "colorCode": "Z"
+    },
+    "1155": {
+      "colorCode": "F"
     }
   }
 }
