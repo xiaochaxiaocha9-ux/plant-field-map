@@ -16,7 +16,8 @@ const transitionHtml=html.replace(embed('publishedTasks',live),()=>embed('publis
 assert.notEqual(pageHtml,html);
 assert.notEqual(transitionHtml,html);
 (async()=>{
- const server=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html;charset=utf-8');r.end(q.url==='/transition'?transitionHtml:pageHtml);});
+ const fallbackHtml=pageHtml.replace('<head>','<head><script>Object.defineProperty(navigator,"locks",{value:undefined});</script>');
+ const server=http.createServer((q,r)=>{r.setHeader('Content-Type','text/html;charset=utf-8');r.end(q.url==='/transition'?transitionHtml:q.url==='/fallback'?fallbackHtml:pageHtml);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader']});
@@ -79,7 +80,58 @@ assert.notEqual(transitionHtml,html);
   assert(await night.locator('#pf-add-flower').isVisible());
   const batchDay=new Date(live.date+'T00:00:00Z'),displayDay=(batchDay.getUTCMonth()+1)+'月'+batchDay.getUTCDate()+'日';
   assert.match(await night.locator('#pf-task-title').innerText(),new RegExp('^'+displayDay+' 授粉处理'));
+  await overnight.close();
+
+  const url='http://127.0.0.1:'+server.address().port,storeKey='plant-field-feedback-v1';
+  async function at(context,pathname='/'){
+    const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));
+    await p.clock.install({time:day});await p.goto(url+pathname);
+    const f=p.frameLocator('iframe');await f.locator('#plant-field-3d[data-feedback-loaded="true"]').waitFor();
+    return {p,f,d:f.locator('#pf-new-draft'),rows:f.locator('#pf-new-flowers .pf-new-row')};
+  }
+  async function draftFor(x,kind,id){
+    await x.p.bringToFront();
+    await x.f.locator(kind==='bud'?'#pf-add-bud':'#pf-add-flower').click();
+    await x.d.locator('input[aria-label*="植株编号"]').fill(id);
+    await x.d.locator('select').selectOption(kind==='bud'?'不去雄、套袋、绿线':'自然开放');
+    return x.d.locator('input[aria-label*="花序"]');
+  }
+  const submit=async x=>{await x.p.bringToFront();await x.d.getByRole('button',{name:'添加到清单'}).click();};
+  const mobile=()=>browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
+  const legacyContext=await mobile(),legacy=await at(legacyContext);
+  await legacy.p.evaluate(({storeKey,date})=>localStorage.setItem(storeKey,JSON.stringify({
+    [date+'|new-oldcolor|morning']:{newFlower:true,plan:'',id:'59',flowerId:'59-色待确认17',actual:'自然开放'},
+  })),{storeKey,date:live.date});
+  await legacy.p.reload();await legacy.f.locator('#plant-field-3d[data-feedback-loaded="true"]').waitFor();
+  assert.equal(await (await draftFor(legacy,'bud','59')).inputValue(),'18','只保存了色待确认号的旧记录也占用原花序');
+  await legacy.d.getByRole('button',{name:'取消新增'}).click();
+  for(const kind of ['flower','bud']){
+    const number=await draftFor(legacy,kind,'999999');
+    assert.equal(await number.inputValue(),'');
+    await number.fill('1');await submit(legacy);
+    assert.match(await legacy.d.locator('.pf-entry-hint').innerText(),/区位图未录入/);
+    assert.equal(await legacy.rows.count(),1,'未定位编号不能手填花序绕过校验');
+    await legacy.d.getByRole('button',{name:'取消新增'}).click();
+  }
+  await legacyContext.close();
+
+  for(const route of ['/','/fallback']){
+    const ctx=await mobile(),a=await at(ctx,route),b=await at(ctx,route);
+    if(route==='/fallback')assert.equal(await a.p.evaluate(()=>!!navigator.locks),false);
+    const aNumber=await draftFor(a,'bud','59'),bNumber=await draftFor(b,'flower','59');
+    assert.equal(await aNumber.inputValue(),'16');assert.equal(await bNumber.inputValue(),'16');
+    await submit(a);await a.rows.waitFor();await submit(b);
+    await b.d.locator('.pf-entry-hint').filter({hasText:'其他标签页已用过这个花序'}).waitFor();
+    assert.equal(await bNumber.inputValue(),'17','重号后保留草稿，给出下一号');
+    assert.equal(await b.d.locator('select').inputValue(),'自然开放');
+    await submit(b);await b.rows.waitFor();
+    await a.p.reload();await a.f.locator('#plant-field-3d[data-feedback-loaded="true"]').waitFor();
+    const saved=await a.p.evaluate(storeKey=>Object.values(JSON.parse(localStorage.getItem(storeKey))).filter(v=>v.numbered&&!v.draft).map(v=>[v.entryKind,v.flowerNumber]),storeKey);
+    assert.deepEqual(saved.sort((x,y)=>x[1]-y[1]),[['bud',16],['flower',17]],'两个标签页保存后两条记录都在');
+    assert.equal(await (await draftFor(a,'bud','59')).inputValue(),'18');
+    await ctx.close();
+  }
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,tests:['mobile unified entry above list','Beijing midnight cutover retains prior evening only','phase acknowledgement and old batch do not lock insertion','shared per-plant sequence','abandoned drafts do not use a number','reload and next-day continuation','secondary plant IDs stay distinct','reported flower vs unopened bud and correct date']}));
+  console.log(JSON.stringify({passed:true,tests:['mobile unified entry above list','Beijing midnight cutover retains prior evening only','phase acknowledgement and old batch do not lock insertion','shared per-plant sequence','abandoned drafts do not use a number','reload and next-day continuation','secondary plant IDs stay distinct','reported flower vs unopened bud and correct date','legacy unknown-color numbers continue','unmapped IDs rejected for both forms','cross-tab collision preserves both drafts and commits with Web Locks and IndexedDB fallback']}));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(err=>{console.error(err);process.exitCode=1;});

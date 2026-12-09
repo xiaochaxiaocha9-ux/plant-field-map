@@ -26,4 +26,21 @@ function readFlowerSequences(src) {
   }
   return Object.fromEntries(numbers);
 }
-module.exports = {readFlowerSequences};
+function feedbackFlowerMax(entries, id, omitKey) {
+  const normalize = value => String(value ?? '').normalize('NFKC').trim();
+  const quoted = id.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&');
+  const planned = new RegExp('\\|' + quoted + '#(\\d+)\\|(morning|evening)$');
+  const label = new RegExp('^' + quoted + '(?:-(?:[BFZ]|色待确认)|\\s*·\\s*)(\\d+)$', 'i');
+  let highest = 0;
+  const take = number => {const n = Number(number);if (Number.isSafeInteger(n) && n > highest) highest = n;};
+  for (const [key, row] of Object.entries(entries)) {
+    if (!row || row.draft || key === omitKey) continue;
+    if (row.newFlower) {
+      if (normalize(row.id) !== id) continue;
+      take(row.flowerNumber);
+      take(normalize(row.flowerId).match(label)?.[1]);
+    } else take(key.match(planned)?.[1]);
+  }
+  return highest;
+}
+module.exports = {readFlowerSequences,feedbackFlowerMax};

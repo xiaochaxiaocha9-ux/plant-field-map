@@ -20,7 +20,8 @@ const archiveDir=path.join(root,'src/batches');
 const archives=fs.existsSync(archiveDir)?fs.readdirSync(archiveDir).filter(n=>/^\d{4}-\d{2}-\d{2}\.json$/.test(n)).map(n=>JSON.parse(fs.readFileSync(path.join(archiveDir,n),'utf8'))):[];
 for(const a of archives){const oldLayout=new Map(ids);for(const t of a.tasks)oldLayout.set(t.id,t.area);validateConfig(a,oldLayout);}
 const history=archives.map(a=>({date:a.date,url:'batch-'+a.date+'.html'}));
-const flowerSequences=require('./flower-sequences.cjs').readFlowerSequences(path.join(root,'src'));
+const {readFlowerSequences,feedbackFlowerMax}=require('./flower-sequences.cjs');
+const flowerSequences=readFlowerSequences(path.join(root,'src'));
 const measurements=JSON.parse(fs.readFileSync(path.join(root,'src/measurement-tasks.json'),'utf8'));
 const {validateMeasurements}=require('./measurement-data.cjs');const measurementSummary=validateMeasurements(measurements,ids);
 for(const [id,p]of Object.entries(identities.plants))if(!ids.has(id)||!['B','F','Z'].includes(p.colorCode))throw Error('编号显示映射无效：'+id);
@@ -47,6 +48,7 @@ document = document.replace(/data-srcdoc="([^"]*)"/, (_, encoded) => {
   inner = inner.replace('/*__PLANT_IDENTITIES__*/', 'const plantIdentities=' + JSON.stringify(identities.plants).replace(/</g, '\\u003c') + ';');
   inner = inner.replace('/*__PICK_CAP__*/', 'const pickCap=' + JSON.stringify(pickCap.plants).replace(/</g, '\\u003c') + ';');
   inner = inner.replace('/*__FLOWER_SEQUENCES__*/', 'const publishedFlowerSequences=' + JSON.stringify(flowerSequences) + ';');
+  inner = inner.replace('/*__FEEDBACK_FLOWER_MAX__*/',()=>feedbackFlowerMax.toString());
   inner = inner.replace(/<i data-lucide="search"[^>]*><\/i>/g, '<span aria-hidden="true">⌕</span>');
   inner = inner.replace(/<i data-lucide="rotate-ccw"[^>]*><\/i>/g, '<span aria-hidden="true">↺</span>');
   inner = inner.replace(/lang="en"/g, 'lang="zh-CN"');
@@ -58,8 +60,35 @@ document = document.replace(/lang="en"/g, 'lang="zh-CN"');
 document = document.replace('body{box-sizing:border-box;padding:1rem;background:inherit}', 'body{box-sizing:border-box;padding:0;background:#101318}');
 document = document.replace('height:calc(100vh - 2rem)', 'height:100vh');
 document = document.replace('</head>', '<meta name="plant-source-sha256" content="'+crypto.createHash('sha256').update(raw).digest('hex')+'"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>');
-document = document.replace('</body>', `<script>
+document = document.replace('</body>', ()=>`<script>
 const feedbackFrame=document.getElementById('codex-visualization');
+const feedbackStoreKey='plant-field-feedback-v1';
+const feedbackRead=()=>JSON.parse(localStorage.getItem(feedbackStoreKey)||'{}');
+const tabId=(()=>{
+  const key='plant-field-draft-tab-v1',id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  try{const saved=sessionStorage.getItem(key);if(saved)return saved;sessionStorage.setItem(key,id);}catch(e){}
+  return id;
+})();
+${feedbackFlowerMax.toString()}
+let feedbackLockDb;
+function feedbackTransaction(work){
+  if(navigator.locks)return navigator.locks.request(feedbackStoreKey,work);
+  feedbackLockDb||=new Promise((resolve,reject)=>{
+    const open=indexedDB.open('plant-field-feedback-lock',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('lock');
+    open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+  });
+  return feedbackLockDb.then(db=>new Promise((resolve,reject)=>{
+    const tx=db.transaction('lock','readwrite');let result,error;
+    tx.objectStore('lock').get(feedbackStoreKey).onsuccess=()=>{try{result=work();}catch(e){error=e;tx.abort();}};
+    tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(error||tx.error);
+  }));
+}
+function sendFeedbackState(frame){
+  const send=(type,properties)=>frame.contentWindow.postMessage({type,...properties},'*');
+  try{send('plant-feedback-state',{entries:feedbackRead(),tabId});send('plant-operator-state',{value:localStorage.getItem('plant-field-operator-v1')||''});}
+  catch(e){send('plant-feedback-state',{entries:{},tabId});send('plant-feedback-save-error',{});}
+}
 let flowerScrollFloor=null;
 function clearFlowerScrollFloor(){
   flowerScrollFloor=null;
@@ -71,7 +100,7 @@ window.addEventListener('scroll',()=>{
   const naturalLimit=feedbackFrame.getBoundingClientRect().bottom+scrollY-document.documentElement.clientHeight;
   if(scrollY<=naturalLimit)clearFlowerScrollFloor();
 },{passive:true});
-feedbackFrame.addEventListener('load',()=>{try{feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:JSON.parse(localStorage.getItem('plant-field-feedback-v1')||'{}')},'*');feedbackFrame.contentWindow.postMessage({type:'plant-operator-state',value:localStorage.getItem('plant-field-operator-v1')||''},'*');}catch(e){feedbackFrame.contentWindow.postMessage({type:'plant-feedback-state',entries:{}},'*');feedbackFrame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}});
+feedbackFrame.addEventListener('load',()=>sendFeedbackState(feedbackFrame));
 window.addEventListener('message', event => {
   const frame=document.getElementById('codex-visualization'),data=event.data;
   if(event.source===frame.contentWindow&&data?.type==='plant-flower-scroll-restore'){
@@ -94,13 +123,40 @@ window.addEventListener('message', event => {
     return;
   }
   if(event.source===frame.contentWindow&&data?.type==='plant-feedback-load'){
-    try{frame.contentWindow.postMessage({type:'plant-feedback-state',entries:JSON.parse(localStorage.getItem('plant-field-feedback-v1')||'{}')},'*');frame.contentWindow.postMessage({type:'plant-operator-state',value:localStorage.getItem('plant-field-operator-v1')||''},'*');}catch(e){frame.contentWindow.postMessage({type:'plant-feedback-state',entries:{}},'*');frame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}
+    sendFeedbackState(frame);
     return;
   }
   if(event.source===frame.contentWindow&&data?.type==='plant-operator-save'&&typeof data.value==='string'&&data.value.length<=20){try{localStorage.setItem('plant-field-operator-v1',data.value);}catch(e){frame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}return;}
   if(event.source===frame.contentWindow&&data?.type==='plant-feedback-save'){
-    const entries=data.entries;if(!entries||typeof entries!=='object'||Array.isArray(entries)||JSON.stringify(entries).length>250000)return;
-    try{localStorage.setItem('plant-field-feedback-v1',JSON.stringify(entries));frame.contentWindow.postMessage({type:'plant-feedback-saved'},'*');}catch(e){frame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*');}
+    const changes=data.changes;
+    if(!changes||typeof changes!=='object'||Array.isArray(changes)||!Array.isArray(data.removed))return;
+    feedbackTransaction(()=>{
+      const entries=feedbackRead();
+      for(const [key,row] of Object.entries(changes)){
+        if(key==='__proto__'||key==='constructor'||key==='prototype')continue;
+        if(row?.draft&&entries[key]?.numbered&&!entries[key].draft)continue;
+        entries[key]=row;
+      }
+      for(const key of data.removed)if(entries[key]?.draft)delete entries[key];
+      localStorage.setItem(feedbackStoreKey,JSON.stringify(entries));
+    }).then(()=>frame.contentWindow.postMessage({type:'plant-feedback-saved'},'*'),
+      ()=>frame.contentWindow.postMessage({type:'plant-feedback-save-error'},'*'));
+    return;
+  }
+  if(event.source===frame.contentWindow&&data?.type==='plant-flower-commit'){
+    const {key,entry}=data;
+    const reply=result=>frame.contentWindow.postMessage({type:'plant-flower-commit-result',key,...result},'*');
+    if(typeof key!=='string'||!key.includes('|new-')||!entry?.numbered||typeof entry.id!=='string'||
+      !Number.isSafeInteger(entry.flowerNumber)||entry.flowerNumber<1)return reply({ok:false});
+    feedbackTransaction(()=>{
+      const entries=feedbackRead();
+      if(entries[key]?.numbered&&!entries[key].draft)return {ok:false,alreadyCommitted:true};
+      const highest=feedbackFlowerMax(entries,entry.id,key);
+      if(entry.flowerNumber<=highest)return {ok:false,highest};
+      entries[key]={...entry,draft:false};
+      localStorage.setItem(feedbackStoreKey,JSON.stringify(entries));
+      return {ok:true,entry:entries[key]};
+    }).then(reply,()=>reply({ok:false}));
     return;
   }
 });
