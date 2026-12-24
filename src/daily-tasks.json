@@ -227,5 +227,7 @@
       "evening": "绑白线自然开放：最下方新花绑白线，不套袋",
       "morning": "测量花冠：量花冠横径纵径并在反馈中注明，白线自然开放"
     }
-  ]
+  ],
+  "showPreparation": true,
+  "showPreparationBefore": "2026-12-26"
 }
