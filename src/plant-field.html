@@ -323,13 +323,13 @@
     const cameraLimits={pan:Math.abs(stripBounds(0).left)+3,minPitch:.32,maxPitch:1.25},axisHeight=1.2,axisOffset=-1.2;
     let camera={cx:0,cz:0,yaw:0,pitch:.69,distance:31},flight=null,frameRequested=false,mvp=null,cssWidth=736,cssHeight=560,sceneBuffers=null,lastSavedSignature='';
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    function kind(t){if(t.weekly||t.remeasure||t.leafpick||t.fruitcheck||t.colorcheck||t.weekend)return'measure';const s=normId(t.morning);if(/接\s*\d+(?:\(\d+\))?\s*花粉|用\s*\d+(?:-[A-Z]\d+)?\s*的花粉授粉/.test(s))return'cross';if(/给\s*\d+(?:\(\d+\))?\s*供粉|给\s*\d+(?:-[A-Z]\d+)?\s*授粉/.test(s))return'donor';if(s.includes('自主自交'))return'auto';if(s.includes('人工自交'))return'hand';if(s.includes('自然开放'))return'open';if(/摘取|测量|采样/.test(s))return'measure';return'other';}
+    function kind(t){if(t.weekly||t.remeasure||t.leafpick||t.fruitcheck||t.colorcheck||t.weekend)return'measure';const s=normId(t.morning);if(/接\s*\d+(?:\(\d+\))?\s*花粉|用\s*\d+(?:-[A-Z]\d+)?\s*的花粉授粉/.test(s)||s.includes('人工异交'))return'cross';if(/给\s*\d+(?:\(\d+\))?\s*供粉|给\s*\d+(?:-[A-Z]\d+)?\s*授粉/.test(s))return'donor';if(s.includes('自主自交'))return'auto';if(s.includes('人工自交'))return'hand';if(s.includes('自然开放'))return'open';if(/摘取|测量|采样/.test(s))return'measure';return'other';}
     function hasPlannedAction(t,when=phase){
       if(!t)return false;
       const s=normId(t[when]).trim();
       if(!s||/已取消|已丢弃/.test(s)||/^(不处理|无需操作|无操作|—)/.test(s))return false;
       const actionable=s.replace(/不(?:套袋|去雄|授粉|人工授粉|摘取|绑线)/g,'');
-      return /接\s*\d+(?:\(\d+\))?\s*花粉|给\s*\d+(?:\(\d+\))?\s*供粉|套袋|去雄|绑|摘取|测量|采样|人工自交|自主自交|自然开放|确认|检查/.test(actionable)||(when==='evening'&&/(?:深绿|深紫|红|黄|绿|白|蓝)(?:色)?线/.test(actionable));
+      return /接\s*\d+(?:\(\d+\))?\s*花粉|给\s*\d+(?:\(\d+\))?\s*供粉|套袋|去雄|绑|摘取|测量|采样|人工异交|人工自交|自主自交|自然开放|确认|检查/.test(actionable)||(when==='evening'&&/(?:深绿|深紫|红|黄|绿|白|蓝)(?:色)?线/.test(actionable));
     }
     const feedbackDate=(t,when=phase)=>when==='remeasure'?t?.dueDate||measurements.asOf:when==='fruitcheck'?t?.checkDate||measurements.asOf:when==='colorcheck'?t?.checkDate||measurements.asOf:when==='leafpick'?t?.sampleDate||measurements.asOf:when==='firstflower'||when==='weekend'?t?.measurementDate||measurements.weekend?.date||measurements.asOf:taskDate;
     // Preserve the existing weekly storage key for first-flower feedback.
