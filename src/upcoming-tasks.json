@@ -1,7 +1,9 @@
 {
-  "acknowledgedPhases": [],
+  "acknowledgedPhases": [
+    "evening"
+  ],
   "date": "2026-12-26",
-  "label": "12月25日晚前处理／12月26日早授粉处理（北京时间）",
+  "label": "12月25日晚前处理／12月26日早授粉处理（北京时间）· 仅展示已录入盆位的15/15株",
   "showPreparation": true,
   "showPreparationBefore": "2026-12-27",
   "tasks": [
@@ -11,7 +13,7 @@
       "flower": 3,
       "flowerId": "915-Z3",
       "evening": "摘取花苞送实验室测量（花苞摘取测量，今晚摘）",
-      "morning": "不处理（花苞已于今晚摘取）"
+      "morning": "摘取花苞送实验室测量（花苞摘取测量，今早摘；昨晚花苞小未摘，顺延今早）"
     },
     {
       "area": "第一片区",
@@ -19,7 +21,7 @@
       "flower": 4,
       "flowerId": "1376-B4",
       "evening": "摘取花苞送实验室测量（花苞摘取测量，今晚摘）",
-      "morning": "不处理（花苞已于今晚摘取）"
+      "morning": "摘取花苞送实验室测量（花苞摘取测量，今早摘；昨晚花苞小未摘，顺延今早）"
     },
     {
       "area": "第一片区",
