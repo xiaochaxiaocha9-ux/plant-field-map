@@ -323,7 +323,7 @@
     const cameraLimits={pan:Math.abs(stripBounds(0).left)+3,minPitch:.32,maxPitch:1.25},axisHeight=1.2,axisOffset=-1.2;
     let camera={cx:0,cz:0,yaw:0,pitch:.69,distance:31},flight=null,frameRequested=false,mvp=null,cssWidth=736,cssHeight=560,sceneBuffers=null,lastSavedSignature='';
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    function kind(t){if(t.weekly||t.remeasure||t.leafpick||t.fruitcheck||t.colorcheck||t.weekend)return'measure';const s=normId(t.morning);if(/接\s*\d+(?:\(\d+\))?\s*花粉|用\s*\d+(?:-[A-Z]\d+)?\s*的花粉授粉/.test(s)||s.includes('人工异交'))return'cross';if(/给\s*\d+(?:\(\d+\))?\s*供粉|给\s*\d+(?:-[A-Z]\d+)?\s*授粉/.test(s))return'donor';if(s.includes('自主自交'))return'auto';if(s.includes('人工自交'))return'hand';if(s.includes('自然开放'))return'open';if(/摘取|测量|采样/.test(s))return'measure';return'other';}
+    function kind(t){if(t.weekly||t.remeasure||t.leafpick||t.fruitcheck||t.colorcheck||t.weekend)return'measure';const s=normId(t.morning);if(/接种群\d+父本花粉|接\s*\d+(?:\(\d+\))?\s*花粉|用\s*\d+(?:-[A-Z]\d+)?\s*的花粉授粉/.test(s)||s.includes('人工异交'))return'cross';if(/给\s*\d+(?:\(\d+\))?\s*供粉|给\s*\d+(?:-[A-Z]\d+)?\s*授粉/.test(s))return'donor';if(s.includes('自主自交'))return'auto';if(s.includes('人工自交'))return'hand';if(s.includes('自然开放'))return'open';if(/摘取|测量|采样/.test(s))return'measure';return'other';}
     function hasPlannedAction(t,when=phase){
       if(!t)return false;
       const s=normId(t[when]).trim();
@@ -367,8 +367,10 @@
       if(when==='weekend')return'本周末测量 · 尚未开花';
       if(when==='firstflower')return (t.expected?'预计首花，实际开放后测':t.measurementDate<beijingDate()?'首花后补测':'首花当日测量')+(t.inferred?'（首花日推定）':'');
       if(when==='evening')return prepLabel(source);
-      const normalized=normId(source),k=kind(t),m=normalized.match(/接\s*(\d+(?:\(\d+\))?)\s*花粉/),flower=source.match(/父本第(\d+)朵/);
-      if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
+      const normalized=normId(source),k=kind(t),m=normalized.match(/接\s*(\d+(?:\(\d+\))?)\s*花粉/),flower=source.match(/父本第(\d+)朵/),pop=normalized.match(/接种群(\d+)父本花粉/);
+      if(pop)return'异交 ← 种群'+pop[1]+'父本（现场选）→ '+flowerId(t);
+      if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+' → '+flowerId(t)+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
+      if(k==='hand')return'人工自交 '+flowerId(t)+' → 本花';
       const recipients=recipientsOf(t);
       if(recipients.length)return'供粉 '+recipients.length+'朵 → '+recipients.map(p=>exactFlowerRef(p.mother,p.motherFlower)).join('、')+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
       return (kindNames[k]||'检查')+(measurePending(t)&&k!=='measure'?' · 测量':'');
