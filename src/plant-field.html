@@ -291,7 +291,7 @@
     // and copying do not prove that feedback reached the experiment record.
     const acknowledgedPhases=new Set(typeof publishedTasks!=='undefined'&&!publishedTasks.readOnly&&Array.isArray(publishedTasks.acknowledgedPhases)?publishedTasks.acknowledgedPhases:[]);
     const dateText=d=>(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日';
-    const batchMorning=taskDate?new Date(taskDate+'T00:00:00Z'):null,batchEvening=batchMorning?new Date(+batchMorning-86400000):null;
+    const batchMorning=taskDate?new Date(taskDate+'T00:00:00Z'):null,batchEvening=typeof publishedTasks!=='undefined'&&publishedTasks.eveningDate?new Date(publishedTasks.eveningDate+'T00:00:00Z'):batchMorning?new Date(+batchMorning-86400000):null;
     const measurements=typeof publishedMeasurements==='undefined'?{firstflower:{tasks:[],unlocated:[]},remeasure:{tasks:[],unlocated:[]},leafpick:{date:null,tasks:[],unlocated:[]},fruitcheck:{date:null,tasks:[],unlocated:[]},colorcheck:{date:null,tasks:[],unlocated:[]},weekend:{date:null,tasks:[],unlocated:[]}}:publishedMeasurements;
     const measurementMode=(when=phase)=>['firstflower','remeasure','leafpick','fruitcheck','colorcheck','weekend'].includes(when);
     const metricMode=(when=phase)=>['firstflower','remeasure','weekend'].includes(when);

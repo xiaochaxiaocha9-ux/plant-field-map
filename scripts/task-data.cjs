@@ -9,8 +9,8 @@ function readLayout(raw) {
   rows.forEach(row => Array.from(row.ids).forEach(id => { if (id) { if (layout.has(id)) throw Error('重复盆位：' + id); layout.set(id, row.area || '第一片区'); } }));
   return layout;
 }
-function periodLabels(date) {
-  const morning = new Date(date + 'T00:00:00Z'), evening = new Date(+morning - 86400000);
+function periodLabels(date, eveningDate) {
+  const morning = new Date(date + 'T00:00:00Z'), evening = eveningDate ? new Date(eveningDate + 'T00:00:00Z') : new Date(+morning - 86400000);
   const fmt = d => `${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
   return { evening: fmt(evening) + '晚', morning: fmt(morning) + '早' };
 }
@@ -24,7 +24,7 @@ function validateConfig(config, layout) {
   if (config.acknowledgedPhases!==undefined && (!Array.isArray(config.acknowledgedPhases)||new Set(config.acknowledgedPhases).size!==config.acknowledgedPhases.length||config.acknowledgedPhases.some(p=>!['morning','evening'].includes(p)))) throw Error('已收反馈时段格式错误');
   if (!config.tasks.length && config.date === null) return { plants: 0, tasks: 0, crosses: 0, active: { evening: 0, morning: 0 } };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.date) || !Number.isFinite(+new Date(config.date + 'T00:00:00Z')) || new Date(config.date + 'T00:00:00Z').toISOString().slice(0, 10) !== config.date) throw Error('需要有效的实际预计开放日期');
-  const periods = periodLabels(config.date);
+  const periods = periodLabels(config.date, config.eveningDate);
   if (!config.label.includes(periods.evening) || !config.label.includes(periods.morning)) throw Error('任务说明须同时包含具体晚间和早晨日期');
   if (/[A-Z]:[\\/]|gh[pousr]_|github_pat_|password=|\.xlsx\b|\.jpe?g\b/i.test(JSON.stringify(config))) throw Error('任务中不得包含私有文件路径、工作簿、照片或凭据');
   const tasks=config.tasks.map(t=>({...t,id:normId(t.id)}));

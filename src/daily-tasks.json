@@ -1,7 +1,7 @@
 {
   "acknowledgedPhases": [],
   "date": "2026-12-25",
-  "label": "12月24日晚／12月25日早授粉处理 · 12月25日晚前处理新增（北京时间）· 仅展示已录入盆位的30/30株",
+  "label": "12月25日早授粉处理／12月25日晚前处理（北京时间）· 仅展示已录入盆位的30/30株",
   "tasks": [
     {
       "area": "第一片区",
@@ -293,5 +293,6 @@
     }
   ],
   "showPreparation": true,
-  "showPreparationBefore": "2026-12-26"
+  "showPreparationBefore": "2026-12-27",
+  "eveningDate": "2026-12-25"
 }
