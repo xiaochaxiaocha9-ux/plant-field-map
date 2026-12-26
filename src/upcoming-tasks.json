@@ -1,5 +1,7 @@
 {
-  "acknowledgedPhases": [],
+  "acknowledgedPhases": [
+    "evening"
+  ],
   "date": "2026-12-27",
   "label": "12月26日晚前处理／12月27日早授粉处理（北京时间）· 仅展示已录入盆位的12/12株",
   "showPreparation": true,
