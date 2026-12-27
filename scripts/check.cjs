@@ -437,7 +437,7 @@ assert.throws(() => validateConfig({ ...fixture, tasks: fixture.tasks.filter(t =
     await taskRow('49-F99').locator('summary').click();assert.equal(await taskRow('49-F99').locator('input[aria-label="49-F99本朵花冠横径（mm）"]').inputValue(),'50.2','数值自动保存且刷新后恢复');
     await fixturePage.goto(url+'revised');await ff.locator('#plant-field-3d[data-feedback-loaded="true"]').waitFor({timeout:3000});await ff.locator('#pf-phase').selectOption('morning');
     if(!(await taskRow('59-F99').locator('summary').innerText()).includes('计划有更新'))console.log(JSON.stringify({phase:await ff.locator('#pf-phase').inputValue(),loaded:await fa.getAttribute('data-feedback-loaded'),plan:await taskRow('59-F99').locator('.pf-task-original').first().textContent(),saved:await fixturePage.evaluate(()=>{const entries=JSON.parse(localStorage.getItem('plant-field-feedback-v1')||'{}');return Object.fromEntries(Object.entries(entries).filter(([key])=>key.includes('|59#99|')));})}));
-    assert.match(await taskRow('59-F99').locator('summary').innerText(),/计划有更新/);assert.equal(await taskRow('59-F99').locator('.pf-task-done').isDisabled(),true,'计划变化须核对旧勾选');
+    assert.match(await taskRow('59-F99').locator('summary').innerText(),/计划有更新/);assert.equal(await taskRow('59-F99').locator('.pf-task-done').isDisabled(),false,'计划变化提示核对，不锁定现场操作');assert.equal(await taskRow('59-F99').getAttribute('data-done'),'false','不能沿用旧计划勾选');
     tests.push('short flower IDs; copied structured feedback and clipboard; completion/notes/measurements/actual time; original plans immutable; phase-separated local persistence; changed-plan conflict protection; no cloud or AI');
     await fixturePage.goto(url + 'expired');
     await ff.locator('#pf-task-list').waitFor({ state: 'visible' });

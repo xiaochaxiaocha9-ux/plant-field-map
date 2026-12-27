@@ -683,7 +683,7 @@
       const value=currentFeedback(t),old=rawFeedback(t);if(plannedReadOnly()||prepNoOp(t)||/已完成|已摘取/.test(t[phase]))return;
       const fail=message=>{ $('#pf-feedback-message').textContent=message;if(report)report(message); };
       if(metricMode()&&!value?.done){const missing=Object.keys(plantMetricNames).filter(k=>value?.metrics?.[k]===''||value?.metrics?.[k]===undefined||!Number.isFinite(Number(value.metrics[k])));if(missing.length){fail('尚未填写：'+missing.map(k=>plantMetricNames[k]).join('、')+'。已填数据保留，暂不标完成。');return;}if(!validPlantMetrics(value.metrics)){fail('请检查指标：健康1—3，长度和直径大于0，叶数和分枝为非负整数');return;}if(!value.operatedAt||value.operatedAt.slice(0,10)>beijingDate()){fail('请填写实际测量日期，不能填未来日期');return;}if(t.expected&&beijingDate()<t.measurementDate){fail('尚未到预计首花日，请实际开放后测量');return;}}
-      const wasComplete=flowerChecklistComplete(),previousTimes=Object.values(feedback).map(v=>Date.parse(v.completedAt)||0),now=new Date(Math.max(Date.now(),Math.max(0,...previousTimes)+1)).toISOString(),done=!value?.done;feedback[feedbackKey(t)]={...(value||old||{}),plan:t[phase],done,linkedBy:'',completedAt:done?now:'',metrics:cleanMetrics(value?.metrics),updatedAt:now};
+      const wasComplete=flowerChecklistComplete(),previousTimes=Object.values(feedback).map(v=>Date.parse(v.completedAt)||0),now=new Date(Math.max(Date.now(),Math.max(0,...previousTimes)+1)).toISOString(),done=!value?.done;feedback[feedbackKey(t)]={...(value||old||{}),plan:t[phase],done,linkedBy:'',completedAt:done?now:'',metrics:cleanMetrics((value||old)?.metrics),updatedAt:now};
       syncSingleRecipient(t,done?(value?.actual==='花药未开裂'?'no-pollen':!value?.actual?'complete':'undo'):'undo');
       refresh();persistFeedback();
       if(done&&!wasComplete&&flowerChecklistComplete())showCompletionCelebration();
@@ -730,7 +730,7 @@
       document.querySelectorAll('.pf-pickcap-overlay').forEach(el=>el.remove());
       const previous=document.activeElement,overlay=document.createElement('div');overlay.className='pf-pickcap-overlay';
       const card=document.createElement('div');card.className='pf-pickcap-card';card.setAttribute('role','alertdialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-label','摘取测量已满提示');card.tabIndex=-1;
-      const text=document.createElement('p');text.id='pf-pickcap-description';text.className='pf-pickcap-text';text.textContent=displayId(pid)+'号已完成摘取测量 '+n+' 朵，已满3朵。建议本朵改为白线自然处理，不套袋、不去雄；花冠仍可在株测量。';
+      const text=document.createElement('p');text.id='pf-pickcap-description';text.className='pf-pickcap-text';text.textContent=displayId(pid)+'号开放花已完成摘取测量 '+n+' 朵，已满3朵。建议本朵改为白线自然处理，不套袋、不去雄；花冠仍可在株测量。';
       card.setAttribute('aria-describedby',text.id);
       const close=()=>{overlay.remove();if(previous?.isConnected)previous.focus({preventScroll:true});};
       const white=document.createElement('button');white.type='button';white.textContent='改为白线自然处理';white.className='pf-feedback-copy cursor-interaction';white.onclick=()=>{close();onWhite();};
@@ -739,9 +739,10 @@
       card.append(text,white,keep);overlay.append(card);root.append(overlay);white.focus({preventScroll:true});
     }
     function pickIdentity(key,v){
+      if(v.entryKind==='bud')return null;
       const match=key.match(/\|([0-9]+(?:\([0-9]+\))?)#([0-9]+)\|morning$/);
       if(match)return {id:match[1],flower:match[2]};
-      if(!v.newFlower||v.entryKind==='bud'||!key.endsWith('|morning'))return null;
+      if(!v.newFlower||!key.endsWith('|morning'))return null;
       const id=normId(v.id),flower=normId(v.flowerId||'').match(/-?[BFZ]?(\d+)$/)?.[1];
       return {id,flower:flower||key};
     }
