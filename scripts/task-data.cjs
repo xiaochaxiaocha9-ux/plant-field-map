@@ -34,6 +34,7 @@ function validateConfig(config, layout) {
     const plantOnly=t.recordType==='plant';
     if ((!plantOnly&&!/^\d+$/.test(String(t.flower))) || (plantOnly&&(t.flower!==''||t.flowerId!==undefined||!/测量|采样/.test(t.morning)||/接\s*\d+(?:\(\d+\))?\s*花粉|给\s*\d+(?:\(\d+\))?\s*供粉|自交|自然开放/.test(normId(t.morning)))) || t.area !== layout.get(t.id) || !t.evening || !t.morning) throw Error('花号、植株测量、片区或时段字段不完整：' + t.id);
     if(!plantOnly&&t.flowerId!==undefined&&!new RegExp('^'+escapeId(t.id)+'-[BFZ]'+t.flower+'$').test(normId(t.flowerId)))throw Error('短花号与植株/花序不一致：'+t.id);
+    if (t.selfMorning !== undefined && (typeof t.selfMorning!=='string'||!t.selfMorning.includes('人工自交')||!(/给\s*\d+(?:\(\d+\))?\s*供粉/.test(normId(t.morning))))) throw Error('自交分行须对应供粉花：'+t.id);
     if (/已取消/.test(t.evening + t.morning)) throw Error('明确取消的任务应移除：' + t.id);
     const key = t.id + '#' + (plantOnly?'plant':t.flower);
     if (keys.has(key)) throw Error('任务重复：' + key);
@@ -68,6 +69,6 @@ function validateConfig(config, layout) {
   const plants = new Set(tasks.map(t => t.id)).size;
   const coverage = config.label.match(/仅展示已录入盆位的(\d+)\/(\d+)株/);
   if (!coverage || +coverage[1] !== plants || +coverage[2] < plants) throw Error('任务说明中的盆位覆盖数不一致');
-  return { plants, tasks: config.tasks.length, crosses: pairs.size, active: { evening: config.tasks.filter(t => needsAction(t.evening)).length, morning: config.tasks.filter(t => needsAction(t.morning)).length }, periods,locatedPartnersMissingTasks:[...locatedPartnersMissingTasks] };
+  return { plants, tasks: config.tasks.length, crosses: pairs.size, active: { evening: config.tasks.filter(t => needsAction(t.evening)).length, morning: config.tasks.filter(t => needsAction(t.morning)).length + config.tasks.filter(t => needsAction(t.selfMorning)).length }, periods,locatedPartnersMissingTasks:[...locatedPartnersMissingTasks] };
 }
 module.exports = { readLayout, periodLabels, needsAction, validateConfig };
