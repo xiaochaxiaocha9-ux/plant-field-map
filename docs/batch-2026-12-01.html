@@ -8,7 +8,7 @@
 <title>同质园 · 盆位与处理</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:0;background:#101318}iframe{display:block;width:100%;height:100vh;margin:0 auto;border:0}</style>
 
-<meta name="plant-source-sha256" content="c87868378563d2e7ac2adc9d65cdcd82742906b7f2727ef94ce604a1385d42f4"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
+<meta name="plant-source-sha256" content="36c0d24f2291a0c033af2bf90f79b37cd334765d9c806edfdf7240de3d2dd764"><meta name="description" content="同质园盆位定位、每日处理与异交配对查看器。"><meta name="theme-color" content="#101318"></head>
 <body>
 <iframe id="codex-visualization" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="同质园 · 盆位与处理" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;zh-CN&quot; data-visualize-standalone&gt;
@@ -2203,6 +2203,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       if(source.startsWith('父本待配：'))return '底部红线 · 待配父本，保留套袋';
       if(pop)return'异交 ← 种群'+pop[1]+'父本（现场选）→ '+flowerId(t);
       if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+' → '+flowerId(t)+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
+      if(k==='hand'&amp;&amp;source.includes('改黄线'))return '改黄线 · 人工自交 → 本花';
       if(k==='hand')return'人工自交 '+flowerId(t)+' → 本花';
       const recipients=recipientsOf(t);
       if(recipients.length)return'供粉 '+recipients.length+'朵 → '+recipients.map(p=&gt;exactFlowerRef(p.mother,p.motherFlower)).join('、')+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');

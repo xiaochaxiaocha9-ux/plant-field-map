@@ -373,6 +373,7 @@
       if(source.startsWith('父本待配：'))return '底部红线 · 待配父本，保留套袋';
       if(pop)return'异交 ← 种群'+pop[1]+'父本（现场选）→ '+flowerId(t);
       if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+' → '+flowerId(t)+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
+      if(k==='hand'&&source.includes('改黄线'))return '改黄线 · 人工自交 → 本花';
       if(k==='hand')return'人工自交 '+flowerId(t)+' → 本花';
       const recipients=recipientsOf(t);
       if(recipients.length)return'供粉 '+recipients.length+'朵 → '+recipients.map(p=>exactFlowerRef(p.mother,p.motherFlower)).join('、')+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
