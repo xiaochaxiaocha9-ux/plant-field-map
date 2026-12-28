@@ -370,6 +370,7 @@
       if(when==='firstflower')return (t.expected?'预计首花，实际开放后测':t.measurementDate<beijingDate()?'首花后补测':'首花当日测量')+(t.inferred?'（首花日推定）':'');
       if(when==='evening')return prepLabel(source);
       const normalized=normId(source),k=kind(t),m=normalized.match(/接\s*(\d+(?:\(\d+\))?)\s*花粉/),flower=source.match(/父本第(\d+)朵/),pop=normalized.match(/接种群(\d+)父本花粉/);
+      if(source.startsWith('父本待配：'))return '底部红线 · 待配父本，保留套袋';
       if(pop)return'异交 ← 种群'+pop[1]+'父本（现场选）→ '+flowerId(t);
       if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+' → '+flowerId(t)+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
       if(k==='hand')return'人工自交 '+flowerId(t)+' → 本花';
