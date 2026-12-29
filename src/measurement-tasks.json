@@ -96,12 +96,12 @@
       {
         "id": "1138",
         "measurementDate": "2026-12-29",
-        "expected": true,
+        "expected": false,
         "inferred": false,
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "weekly": "测量：实际首花开放后测健康、主蔓长度和茎基部直径（mm）、现存真叶数及分枝数，保留实际日期。"
+        "weekly": "测量：12月29日首花，补测健康、主蔓长度和茎基部直径（mm）、现存真叶数及分枝数，保留实际测量日期。"
       }
     ],
     "unlocated": []
