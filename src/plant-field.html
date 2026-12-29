@@ -374,6 +374,8 @@
       if(source.startsWith('父本待配：'))return '底部红线 · 待配父本，保留套袋';
       if(pop)return'异交 ← 种群'+pop[1]+'父本（现场选）→ '+flowerId(t);
       if(m)return'异交 ← '+flowerId({id:m[1],flower:flower?.[1]||'?',flowerId:t.donorFlowerId})+' → '+flowerId(t)+(source.includes('★')?' ★':'')+(measurePending(t)?' · 测量':'');
+      if(when==='morning'&&source==='测量花冠')return source;
+      if(/^(顶部黄线|底部绿线|顶部绿线|底部黄线)：/.test(source)&&['hand','auto'].includes(k))return source.slice(0,4)+' · '+kindNames[k];
       if(k==='hand'&&source.includes('改黄线'))return '改黄线 · 人工自交 → 本花';
       if(k==='hand')return'人工自交 '+flowerId(t)+' → 本花';
       const recipients=recipientsOf(t);
