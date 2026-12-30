@@ -24,7 +24,8 @@ const {readFlowerSequences,feedbackFlowerMax}=require('./flower-sequences.cjs');
 const flowerSequences=readFlowerSequences(path.join(root,'src'));
 const measurements=JSON.parse(fs.readFileSync(path.join(root,'src/measurement-tasks.json'),'utf8'));
 const {validateMeasurements}=require('./measurement-data.cjs');const measurementSummary=validateMeasurements(measurements,ids);
-for(const [id,p]of Object.entries(identities.plants))if(!ids.has(id)||!['B','F','Z'].includes(p.colorCode))throw Error('编号显示映射无效：'+id);
+const knownIds=new Set([...ids.keys(),...(measurements.withdrawnFromMap||[])]);
+for(const [id,p]of Object.entries(identities.plants))if(!knownIds.has(id)||!['B','F','Z'].includes(p.colorCode))throw Error('编号显示映射无效：'+id);
 const renderer = process.env.VISUALIZE_RENDERER;
 const python = process.env.PYTHON_BIN || 'python';
 function decode(s) { return s.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); }

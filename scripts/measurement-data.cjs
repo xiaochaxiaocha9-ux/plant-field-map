@@ -1,5 +1,11 @@
 const {normId}= {normId:v=>String(v||'').normalize('NFKC')};
 function validateMeasurements(config,layout){
+ // Keep historical assignments intact when the physical pot has been removed.
+ layout=new Map(layout);
+ for(const id of config.withdrawnFromMap||[]){
+  if(!/^\d+$/.test(id)||layout.has(id))throw Error('撤盆记录与现有区位冲突：'+id);
+  layout.set(id,'第一片区');
+ }
  if(config.schemaVersion!==1||!/^\d{4}-\d{2}-\d{2}$/.test(config.asOf||''))throw Error('测量批次日期无效');
  if(config.weekly?.tasks?.length||config.weekly?.unlocated?.length)throw Error('周末测量已下线，不能重新发布周测任务');
  // firstflower.weekly is the legacy operation field, not an active weekly view.
