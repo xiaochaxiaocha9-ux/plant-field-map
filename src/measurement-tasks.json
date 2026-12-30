@@ -643,178 +643,365 @@
     "unlocated": []
   },
   "fruitcheck": {
-    "date": "2026-11-20",
-    "scope": "四种授粉处理（异交、人工自交、自主自交、自然开放）中，开放满7天仍无坐果记录的花超过5朵的植株；逐朵确认有果/无果",
+    "date": "2026-12-31",
+    "scope": "优先复查果位、线色及采收疑点；另查按表载开放日满7天、筛后超过5朵缺坐果记录的在园植株。未见果不等于从未坐果。",
     "tasks": [
+      {
+        "id": "49",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：红线F5是否已采？可核果袋。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "红线F5是否已采？可核果袋。"
+      },
+      {
+        "id": "156",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：顶部绿果（疑B3）还在还是已采？｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "顶部绿果（疑B3）还在还是已采？"
+      },
+      {
+        "id": "157",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：中上绿果是否B10？顶部白、黄线枯梗分记。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "中上绿果是否B10？顶部白、黄线枯梗分记。"
+      },
+      {
+        "id": "218",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：从下往上分清白果和绿果，记在株或已采。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "从下往上分清白果和绿果，记在株或已采。"
+      },
+      {
+        "id": "402",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：沿梗核两枚红果：B6异交、B8不授粉对照。顶部绿果另记。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "沿梗核两枚红果：B6异交、B8不授粉对照。顶部绿果另记。"
+      },
       {
         "id": "416",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列8朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：B1（自然）、B2（自然）、B5（自主）、B6（自主）、B7（自主）、B9（异交）、B10（自主）、B11（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 8,
-        "flowerList": "B1、B2、B5、B6、B7、B9、B10、B11"
-      },
-      {
-        "id": "1122",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列8朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：Z1（自主）、Z3（自主）、Z4（自然）、Z5（异交）、Z7（自然）、Z8（自主）、Z9（自主）、Z10（自主）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 8,
-        "flowerList": "Z1、Z3、Z4、Z5、Z7、Z8、Z9、Z10"
-      },
-      {
-        "id": "646",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列7朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F2（自主）、F6（自主）、F7（自主）、F8（人工自交）、F9（异交）、F10（自主）、F13（人工自交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
+        "fruitcheck": "坐果确认：优先：中部绿果上方两白果，核同簇红线小子房是否膨大。另查人工自交 B18、B21、B22；人工异交 B9；自然开放 B1、B2、B19｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
         "pendingCount": 7,
-        "flowerList": "F2、F6、F7、F8、F9、F10、F13"
+        "flowerList": "B1、B2、B9、B18、B19、B21、B22",
+        "priorityCheck": "中部绿果上方两白果，核同簇红线小子房是否膨大。"
       },
       {
-        "id": "648",
+        "id": "419",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列7朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F1（自然）、F4（自主）、F5（人工自交）、F6（自主）、F7（自然）、F8（异交）、F9（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 7,
-        "flowerList": "F1、F4、F5、F6、F7、F8、F9"
-      },
-      {
-        "id": "692",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列7朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F3（异交）、F4（人工自交）、F5（自主）、F6（自然）、F7（异交）、F8（自然）、F9（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 7,
-        "flowerList": "F3、F4、F5、F6、F7、F8、F9"
-      },
-      {
-        "id": "834",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列7朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：B1（自然）、B3（自主）、B4（自然）、B5（自主）、B7（人工自交）、B8（人工自交）、B9（自主）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 7,
-        "flowerList": "B1、B3、B4、B5、B7、B8、B9"
-      },
-      {
-        "id": "48",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F2（异交）、F3（异交）、F5（人工自交）、F6（自主）、F8（异交）、F11（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "F2、F3、F5、F6、F8、F11"
-      },
-      {
-        "id": "82",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F1（自然）、F3（异交）、F4（异交）、F5（异交）、F6（自然）、F7（自主）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "F1、F3、F4、F5、F6、F7"
-      },
-      {
-        "id": "149",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：色待确认2（自然）、色待确认3（自主）、色待确认4（异交）、色待确认5（异交）、色待确认6（自然）、色待确认7（自主）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "色待确认2、色待确认3、色待确认4、色待确认5、色待确认6、色待确认7"
-      },
-      {
-        "id": "215",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F1（自主）、F2（自然）、F4（自然）、F5（自主）、F6（自然）、F7（异交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "F1、F2、F4、F5、F6、F7"
-      },
-      {
-        "id": "224",
-        "area": "第一片区",
-        "recordType": "plant",
-        "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：F3（异交）、F4（自主）、F5（人工自交）、F6（自主）、F7（异交）、F8（异交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "F3、F4、F5、F6、F7、F8"
+        "fruitcheck": "坐果确认：优先：核白线B11和绿线B12的果况。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "核白线B11和绿线B12的果况。"
       },
       {
         "id": "483",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：Z1（自主）、Z2（异交）、Z3（异交）、Z4（自然）、Z5（自然）、Z6（人工自交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "Z1、Z2、Z3、Z4、Z5、Z6"
+        "fruitcheck": "坐果确认：优先：底部红果（疑Z2）还在还是已采？｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "底部红果（疑Z2）还在还是已采？"
       },
       {
-        "id": "515",
+        "id": "646",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：Z1（异交）、Z5（异交）、Z6（人工自交）、Z8（异交）、Z9（异交）、Z12（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "Z1、Z5、Z6、Z8、Z9、Z12"
+        "fruitcheck": "坐果确认：优先：分开记录底部绿果和中下部两枚绿果。另查人工自交 F8、F13；人工异交 F9、F16；自主自交 F2、F10；自然开放 F14、F21｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 8,
+        "flowerList": "F2、F8、F9、F10、F13、F14、F16、F21",
+        "priorityCheck": "分开记录底部绿果和中下部两枚绿果。"
       },
       {
-        "id": "585",
+        "id": "792",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：B1（自主）、B3（自然）、B6（自主）、B8（自然）、B9（人工自交）、B10（人工自交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "B1、B3、B6、B8、B9、B10"
+        "fruitcheck": "坐果确认：优先：黄线B7是否已采？勿与已采红果B6混记。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "黄线B7是否已采？勿与已采红果B6混记。"
       },
       {
-        "id": "826",
+        "id": "795",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：B1（自然）、B2（异交）、B4（自然）、B6（自主）、B7（自然）、B8（自主）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
-        "pendingCount": 6,
-        "flowerList": "B1、B2、B4、B6、B7、B8"
+        "fruitcheck": "坐果确认：优先：核绿白线对应的果梗，按从下到上记线色和果况。另查人工自交 Z4、Z9；人工异交 Z7、Z8；自主自交 Z10；自然开放 Z13、Z15、Z16、Z17、Z18｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 10,
+        "flowerList": "Z4、Z7、Z8、Z9、Z10、Z13、Z15、Z16、Z17、Z18",
+        "priorityCheck": "核绿白线对应的果梗，按从下到上记线色和果况。"
       },
       {
-        "id": "882",
+        "id": "808",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：Z1（异交）、Z2（自主）、Z5（自主）、Z7（异交）、Z8（人工自交）、Z10（自然）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
+        "fruitcheck": "坐果确认：优先：红果B6上方白果，记位置及去向。另查人工自交 B12；人工异交 B13；自主自交 B16；自然开放 B18、B19、B20、B21｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "B12、B13、B16、B18、B19、B20、B21",
+        "priorityCheck": "红果B6上方白果，记位置及去向。"
+      },
+      {
+        "id": "866",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：从F14往下核两绿一黄，黄果是否已采或脱落？ 另查人工自交 F9、F10、F11；人工异交 F5；自主自交 F8；自然开放 F6｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
         "pendingCount": 6,
-        "flowerList": "Z1、Z2、Z5、Z7、Z8、Z10"
+        "flowerList": "F5、F6、F8、F9、F10、F11",
+        "priorityCheck": "从F14往下核两绿一黄，黄果是否已采或脱落？"
+      },
+      {
+        "id": "886",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：底部黄果核Z6或Z13；中部白果另记位置。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "底部黄果核Z6或Z13；中部白果另记位置。"
+      },
+      {
+        "id": "928",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：中部白果（临签928-中白-1230）还在还是已采？｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "中部白果（临签928-中白-1230）还在还是已采？"
       },
       {
         "id": "1100",
         "area": "第一片区",
         "recordType": "plant",
         "flower": "",
-        "fruitcheck": "坐果确认：逐朵查看下列6朵已开放满7天、尚无坐果记录的花，逐朵报告有果还是无果（花梗已脱落）：Z2（异交）、Z3（自主）、Z4（自然）、Z5（人工自交）、Z6（异交）、Z7（人工自交）。备注里写清哪几朵有果、哪几朵无果即可。",
-        "checkDate": "2026-11-20",
+        "fruitcheck": "坐果确认：优先：沿梗看绿果是Z3还是Z4，辨不清只记位置。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "沿梗看绿果是Z3还是Z4，辨不清只记位置。"
+      },
+      {
+        "id": "1118",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：优先：从中部向上记红黄绿顺序及果况（候选Z3、Z6、Z8）。｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 0,
+        "flowerList": "",
+        "priorityCheck": "从中部向上记红黄绿顺序及果况（候选Z3、Z6、Z8）。"
+      },
+      {
+        "id": "2",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z18；自主自交 Z2；自然开放 Z10、Z11、Z14、Z17｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
         "pendingCount": 6,
-        "flowerList": "Z2、Z3、Z4、Z5、Z6、Z7"
+        "flowerList": "Z2、Z10、Z11、Z14、Z17、Z18"
+      },
+      {
+        "id": "12",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z5；自主自交 Z4；自然开放 Z1、Z6、Z7、Z9、Z11｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "Z1、Z4、Z5、Z6、Z7、Z9、Z11"
+      },
+      {
+        "id": "48",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 F5；人工异交 F2、F3、F8、F13；自主自交 F12；自然开放 F11｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "F2、F3、F5、F8、F11、F12、F13"
+      },
+      {
+        "id": "56",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z15；人工异交 Z5、Z7；自主自交 Z8、Z11；自然开放 Z12、Z14｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "Z5、Z7、Z8、Z11、Z12、Z14、Z15"
+      },
+      {
+        "id": "286",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z7、Z10；人工异交 Z1、Z3；自主自交 Z6；自然开放 Z8、Z9、Z11｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 8,
+        "flowerList": "Z1、Z3、Z6、Z7、Z8、Z9、Z10、Z11"
+      },
+      {
+        "id": "294",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z3；人工异交 Z4；自主自交 Z5；自然开放 Z1、Z7、Z8、Z10、Z11｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 8,
+        "flowerList": "Z1、Z3、Z4、Z5、Z7、Z8、Z10、Z11"
+      },
+      {
+        "id": "330",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z3；自然开放 Z6、Z8、Z13、Z14、Z15｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 6,
+        "flowerList": "Z3、Z6、Z8、Z13、Z14、Z15"
+      },
+      {
+        "id": "515",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z6、Z18；人工异交 Z1、Z5、Z8、Z9；自然开放 Z12、Z16、Z19｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 9,
+        "flowerList": "Z1、Z5、Z6、Z8、Z9、Z12、Z16、Z18、Z19"
+      },
+      {
+        "id": "585",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B9、B10、B13；人工异交 B12；自然开放 B3、B8、B14、B16｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 8,
+        "flowerList": "B3、B8、B9、B10、B12、B13、B14、B16"
+      },
+      {
+        "id": "802",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B9、B14；人工异交 B5、B6；自然开放 B7、B13｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 6,
+        "flowerList": "B5、B6、B7、B9、B13、B14"
+      },
+      {
+        "id": "826",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B9、B11；自主自交 B8；自然开放 B1、B4、B7、B13｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "B1、B4、B7、B8、B9、B11、B13"
+      },
+      {
+        "id": "834",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B7、B8、B13；人工异交 B12；自主自交 B9；自然开放 B1、B4、B14、B17｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 9,
+        "flowerList": "B1、B4、B7、B8、B9、B12、B13、B14、B17"
+      },
+      {
+        "id": "890",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B5、B15；人工异交 B6、B9；自然开放 B10、B11、B13｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "B5、B6、B9、B10、B11、B13、B15"
+      },
+      {
+        "id": "929",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z9；人工异交 Z3、Z6；自然开放 Z12、Z13、Z14、Z15｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 7,
+        "flowerList": "Z3、Z6、Z9、Z12、Z13、Z14、Z15"
+      },
+      {
+        "id": "956",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z9、Z14；人工异交 Z1、Z5；自然开放 Z3、Z7｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 6,
+        "flowerList": "Z1、Z3、Z5、Z7、Z9、Z14"
+      },
+      {
+        "id": "1082",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 B5、B12、B16；人工异交 B7、B13；自然开放 B4、B9、B18｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 8,
+        "flowerList": "B4、B5、B7、B9、B12、B13、B16、B18"
+      },
+      {
+        "id": "1170",
+        "area": "第一片区",
+        "recordType": "plant",
+        "flower": "",
+        "fruitcheck": "坐果确认：人工自交 Z8、Z10；人工异交 Z4；自然开放 Z1、Z6、Z9｜按果梗、线色和位置记在株、已采、脱落、未见或不明。勿硬配号。",
+        "checkDate": "2026-12-31",
+        "pendingCount": 6,
+        "flowerList": "Z1、Z4、Z6、Z8、Z9、Z10"
       }
     ],
     "unlocated": []
