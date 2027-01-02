@@ -1,9 +1,11 @@
 {
   "date": "2027-01-03",
-  "label": "1月2日晚授粉前处理／1月3日早授粉处理（北京时间）· 仅展示已录入盆位的17/17株",
-  "showPreparation": true,
+  "label": "1月2日晚授粉前处理／1月3日早授粉处理（北京时间）· 仅展示已录入盆位的23/23株",
+  "showPreparation": false,
   "showPreparationBefore": "2027-01-03",
-  "acknowledgedPhases": [],
+  "acknowledgedPhases": [
+    "evening"
+  ],
   "tasks": [
     {
       "area": "第一片区",
@@ -50,7 +52,7 @@
       "flowerId": "459-Z13",
       "position": "顶部",
       "evening": "黄线、不去雄、单独套袋",
-      "morning": "给956供粉（母本第18朵），兼做人工自交；供粉后自交、重新套袋。只做一项请备注。"
+      "morning": "给956供粉（母本第19朵），兼做人工自交；供粉后自交、重新套袋。只做一项请备注。"
     },
     {
       "area": "第一片区",
@@ -58,9 +60,8 @@
       "flower": 18,
       "flowerId": "956-Z18",
       "position": "顶部",
-      "evening": "红线、去雄、单独套袋",
-      "morning": "接459花粉（父本第13朵）；授粉后重新套袋，红线。无粉保留套袋并备注。",
-      "donorFlowerId": "459-Z13"
+      "evening": "摘取测量（花苞，第3个）",
+      "morning": "无需操作"
     },
     {
       "area": "第一片区",
@@ -97,7 +98,8 @@
       "position": "底部",
       "evening": "红线、去雄、单独套袋",
       "morning": "接342花粉（父本第8朵）；授粉后重新套袋，红线。无粉保留套袋并备注。",
-      "donorFlowerId": "342-F8"
+      "donorFlowerId": "342-F8",
+      "flowerId": "1104-Z6"
     },
     {
       "area": "第一片区",
@@ -171,8 +173,64 @@
       "flower": 19,
       "flowerId": "956-Z19",
       "position": "底部偏上",
-      "evening": "摘取测量（花苞，第3个）",
-      "morning": "无需操作"
+      "evening": "红线、去雄、单独套袋",
+      "morning": "接459花粉（父本第13朵）；授粉后重新套袋，红线。无粉保留套袋并备注。",
+      "donorFlowerId": "459-Z13"
+    },
+    {
+      "area": "第一片区",
+      "id": "792",
+      "flower": 13,
+      "flowerId": "792-B13",
+      "position": "顶部",
+      "evening": "黄线、不去雄、单独套袋",
+      "morning": "黄线人工自交，有粉后做，重新套袋。"
+    },
+    {
+      "area": "第一片区",
+      "id": "287",
+      "flower": 14,
+      "flowerId": "287-Z14",
+      "position": "",
+      "evening": "黄线、不去雄、单独套袋",
+      "morning": "黄线人工自交，有粉后做，重新套袋。"
+    },
+    {
+      "area": "第一片区",
+      "id": "887",
+      "flower": 18,
+      "flowerId": "887-Z18",
+      "position": "顶部·同簇绿线已掉落",
+      "evening": "黄线、不去雄、单独套袋",
+      "morning": "黄线人工自交，有粉后做，重新套袋。"
+    },
+    {
+      "area": "第一片区",
+      "id": "294",
+      "flower": 12,
+      "flowerId": "294-Z12",
+      "position": "顶部",
+      "evening": "黄线、不去雄、单独套袋",
+      "morning": "黄线人工自交，有粉后做，重新套袋。"
+    },
+    {
+      "area": "第一片区",
+      "id": "483",
+      "flower": 10,
+      "flowerId": "483-Z10",
+      "position": "顶部",
+      "evening": "红线、去雄、单独套袋",
+      "morning": "接1167花粉（父本第9朵）；仅在底部白线花仍有可用花粉时授粉，重新套袋，无粉请备注。",
+      "donorFlowerId": "1167-Z9"
+    },
+    {
+      "area": "第一片区",
+      "id": "1167",
+      "flower": 9,
+      "flowerId": "1167-Z9",
+      "position": "1月2日底部白线·有粉才做",
+      "evening": "无需操作",
+      "morning": "给483供粉（母本第10朵）。只用1月2日底部白线花，有粉才做，无粉备注，保留白线。"
     }
   ],
   "extras": []
